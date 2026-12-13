@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Atención cerca de ti | BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #263445;
+    background: #fff;
+}
+
+/* FILA CELESTE */
+.submenu {
+    height: 25px;
+    background: #f0f8ff;
+}
+
+.contenedor {
+    width: 1210px;
+    max-width: calc(100% - 40px);
+    margin: auto;
+}
+
+.submenu .contenedor {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.submenu a {
+    text-decoration: none;
+    color: #292929;
+    font-size: 14px;
+    margin-right: 40px;
+}
+
+.submenu .derecha a {
+    margin: 0;
+}
+
+/* MENU PRINCIPAL */
+nav {
+    height: 63px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,.07);
+    position: relative;
+    z-index: 5;
+}
+
+.nav-contenido {
+    width: 1210px;
+    max-width: calc(100% - 40px);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #073b91;
+    font-size: 29px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #f58220;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.menu a {
+    color: #292929;
+    text-decoration: none;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.flecha {
+    font-size: 18px;
+    margin-left: 4px;
+}
+
+.botones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-buscar {
+    border: 2px solid #9b4b91;
+    border-right-color: #e54d75;
+    border-radius: 25px;
+    padding: 9px 14px;
+    color: #333;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-cuenta {
+    border: 1px solid #bbb;
+    border-radius: 25px;
+    padding: 11px 17px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-banca {
+    background: #f58200;
+    color: white;
+    border-radius: 25px;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* PORTADA */
+.hero {
+    height: 345px;
+    background: #d1e6fc;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-contenido {
+    width: 1210px;
+    max-width: calc(100% - 40px);
+    margin: auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-texto {
+    position: relative;
+    z-index: 2;
+    width: 48%;
+    padding-left: 2px;
+}
+
+.hero h1 {
+    color: #073b91;
+    font-size: 46px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #173d78;
+    font-size: 17px;
+}
+
+/* ILUSTRACION DEL MAPA */
+.ilustracion {
+    width: 52%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mapa {
+    width: 510px;
+    height: 190px;
+    background: #fff;
+    position: relative;
+    transform: perspective(500px) rotateX(12deg) rotateZ(-3deg);
+    border: 8px solid #e5e9ec;
+    box-shadow: 0 8px 8px rgba(0,0,0,.2);
+    clip-path: polygon(9% 10%, 91% 0, 100% 85%, 85% 100%, 50% 87%, 13% 100%, 0 75%);
+    background-image:
+        linear-gradient(25deg, transparent 40%, #64b9e9 41%, #64b9e9 47%, transparent 48%),
+        linear-gradient(150deg, transparent 30%, #65c8a2 31%, #65c8a2 38%, transparent 39%),
+        repeating-linear-gradient(90deg, #fff 0px, #fff 38px, #d8dfe5 39px, #fff 42px);
+}
+
+.mapa::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    background:
+        linear-gradient(45deg, transparent 45%, #dce5ed 46%, #dce5ed 48%, transparent 49%),
+        linear-gradient(135deg, transparent 45%, #dce5ed 46%, #dce5ed 48%, transparent 49%);
+    background-size: 75px 65px;
+}
+
+.pin {
+    position: absolute;
+    z-index: 3;
+    width: 35px;
+    height: 35px;
+    background: #0873df;
+    color: white;
+    border: 4px solid #d9ecff;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    box-shadow: 0 3px 5px #999;
+}
+
+.pin span {
+    transform: rotate(45deg);
+}
+
+.pin1 { top: 15px; left: 20%; }
+.pin2 { top: 85px; left: 43%; }
+.pin3 { top: 35px; right: 19%; }
+.pin4 { bottom: 12px; left: 12%; }
+.pin5 { bottom: 18px; right: 10%; }
+
+.ubicacion {
+    position: absolute;
+    top: 5px;
+    left: 46%;
+    z-index: 4;
+    width: 105px;
+    height: 135px;
+    background: #ff7900;
+    border-radius: 55% 55% 55% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 8px rgba(0,0,0,.2);
+}
+
+.ubicacion span {
+    width: 52px;
+    height: 52px;
+    border: 5px solid #ffb52a;
+    border-radius: 50%;
+    background: white;
+    color: #06419b;
+    font-weight: bold;
+    font-size: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(45deg);
+}
+
+/* BUSCADOR BLANCO */
+.buscador-card {
+    width: 1095px;
+    max-width: calc(100% - 50px);
+    min-height: 210px;
+    margin: -64px auto 0;
+    background: white;
+    position: relative;
+    z-index: 4;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(25,55,90,.09);
+    padding: 48px 40px;
+}
+
+.buscador-card h2 {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 34px;
+    color: #263445;
+}
+
+.buscador-card h2 strong {
+    font-weight: bold;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 22px;
+    align-items: center;
+}
+
+.formulario select {
+    width: 100%;
+    height: 51px;
+    border: 1px solid #999;
+    border-radius: 9px;
+    padding: 0 15px;
+    background: white;
+    color: #7c8490;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+.formulario select:focus {
+    border-color: #0752ae;
+}
+
+.formulario button {
+    height: 51px;
+    padding: 0 22px;
+    border: none;
+    border-radius: 30px;
+    background: #f58200;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.formulario button:disabled {
+    background: #eff0f2;
+    color: #b9bdc3;
+    cursor: not-allowed;
+}
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #edf5ff;
+    color: #073b91;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ICONOS FLOTANTES */
+.ajustes {
+    position: fixed;
+    left: 15px;
+    bottom: 48px;
+    width: 52px;
+    height: 52px;
+    background: #aab0b7;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 2px 5px #aaa;
+    z-index: 10;
+}
+
+.chat {
+    position: fixed;
+    right: 15px;
+    bottom: 48px;
+    width: 52px;
+    height: 52px;
+    background: #f58200;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    box-shadow: 0 2px 5px #ccc;
+    z-index: 10;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .btn-cuenta {
+        display: none;
+    }
+}
+
+@media(max-width: 750px) {
+    .menu {
+        display: none;
+    }
+
+    .hero {
+        height: 300px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-texto {
+        width: 100%;
+    }
+
+    .ilustracion {
+        position: absolute;
+        right: -30%;
+        width: 75%;
+        opacity: .35;
+    }
+
+    .buscador-card {
+        margin-top: -35px;
+        padding: 30px 20px;
+    }
+
+    .buscador-card h2 {
+        font-size: 19px;
+    }
+
+    .formulario {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .formulario button {
+        width: 100%;
+    }
+
+    .submenu a {
+        margin-right: 10px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FILA CELESTE -->
+<div class="submenu">
+    <div class="contenedor">
+        <div>
+            <a href="INDEX.HTML">Personas</a>
+            <a href="pymes.html">PyMES</a>
+            <a href="empresas.html">Empresas</a>
+        </div>
+
+        <div class="derecha">
+            <a href="#">Español</a> /
+            <a href="quechua.html">Quechua</a>
+        </div>
+    </div>
+</div>
+
+<!-- MENU PRINCIPAL -->
+<nav>
+    <div class="nav-contenido">
+
+        <div class="logo">BCP<span>›</span></div>
+
+        <div class="menu">
+            <a href="#">Productos <span class="flecha">⌄</span></a>
+            <a href="#">Soluciones Digitales <span class="flecha">⌄</span></a>
+            <a href="#">Beneficios <span class="flecha">⌄</span></a>
+            <a href="centro-de-ayuda.html">Ayuda y Educación <span class="flecha">⌄</span></a>
+        </div>
+
+        <div class="botones">
+            <a href="buscador.html" class="btn-buscar">⌕ Buscar</a>
+            <a href="abrir-cuenta.html" class="btn-cuenta">♙ Abrir cuenta</a>
+            <a href="banca-por-internet.html" class="btn-banca">♙ Banca por Internet</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- PORTADA -->
+<section class="hero">
+
+    <div class="hero-contenido">
+
+        <div class="hero-texto">
+            <h1>Atención cerca de ti</h1>
+            <p>Conoce todos nuestros puntos de atención</p>
+        </div>
+
+        <div class="ilustracion">
+
+            <div class="mapa"></div>
+
+            <div class="pin pin1"><span>▥</span></div>
+            <div class="pin pin2"><span>▣</span></div>
+            <div class="pin pin3"><span>▣</span></div>
+            <div class="pin pin4"><span>▣</span></div>
+            <div class="pin pin5"><span>▥</span></div>
+
+            <div class="ubicacion">
+                <span>BCP</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FORMULARIO DE UBICACION -->
+<section class="buscador-card">
+
+    <h2><strong>Encuentra tu agencia, agente o cajero</strong> más cercano</h2>
+
+    <form class="formulario" id="formulario">
+
+        <select id="departamento" required>
+            <option value="">Departamento</option>
+            <option value="Lima">Lima</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Cusco">Cusco</option>
+            <option value="La Libertad">La Libertad</option>
+            <option value="Piura">Piura</option>
+        </select>
+
+        <select id="provincia" required disabled>
+            <option value="">Provincia</option>
+        </select>
+
+        <select id="distrito" required disabled>
+            <option value="">Distrito</option>
+        </select>
+
+        <button type="submit" id="buscar" disabled>Buscar</button>
+
+    </form>
+
+    <div class="resultado" id="resultado"></div>
+
+</section>
+
+<!-- ICONOS FLOTANTES -->
+<div class="ajustes">⚙</div>
+<div class="chat">▤</div>
+
+<script>
+const departamento = document.getElementById("departamento");
+const provincia = document.getElementById("provincia");
+const distrito = document.getElementById("distrito");
+const buscar = document.getElementById("buscar");
+const resultado = document.getElementById("resultado");
+
+const ubicaciones = {
+    "Lima": {
+        "Lima": ["Miraflores", "San Isidro", "San Miguel", "Surco", "Cercado de Lima"],
+        "Barranca": ["Barranca", "Supe"],
+        "Cañete": ["San Vicente de Cañete", "Asia"]
+    },
+    "Arequipa": {
+        "Arequipa": ["Cayma", "Cerro Colorado", "Yanahuara", "Cercado"],
+        "Camaná": ["Camaná"]
+    },
+    "Cusco": {
+        "Cusco": ["Wanchaq", "San Sebastián", "San Jerónimo"],
+        "Urubamba": ["Urubamba", "Ollantaytambo"]
+    },
+    "La Libertad": {
+        "Trujillo": ["Trujillo", "Víctor Larco", "La Esperanza"],
+        "Ascope": ["Casa Grande", "Ascope"]
+    },
+    "Piura": {
+        "Piura": ["Piura", "Castilla", "Catacaos"],
+        "Sullana": ["Sullana", "Bellavista"]
+    }
+};
+
+departamento.addEventListener("change", function() {
+    provincia.innerHTML = '<option value="">Provincia</option>';
+    distrito.innerHTML = '<option value="">Distrito</option>';
+
+    provincia.disabled = !this.value;
+    distrito.disabled = true;
+    buscar.disabled = true;
+    resultado.style.display = "none";
+
+    if (this.value) {
+        Object.keys(ubicaciones[this.value]).forEach(function(nombre) {
+            provincia.add(new Option(nombre, nombre));
+        });
+    }
+});
+
+provincia.addEventListener("change", function() {
+    distrito.innerHTML = '<option value="">Distrito</option>';
+    distrito.disabled = !this.value;
+    buscar.disabled = true;
+    resultado.style.display = "none";
+
+    if (this.value) {
+        ubicaciones[departamento.value][this.value].forEach(function(nombre) {
+            distrito.add(new Option(nombre, nombre));
+        });
+    }
+});
+
+distrito.addEventListener("change", function() {
+    buscar.disabled = !this.value;
+    resultado.style.display = "none";
+});
+
+document.getElementById("formulario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    resultado.style.display = "block";
+    resultado.textContent =
+        "Búsqueda de demostración: " +
+        distrito.value + ", " +
+        provincia.value + ", " +
+        departamento.value +
+        ". No se encontraron puntos reales conectados a este prototipo.";
+});
+</script>
+
+</body>
+</html>

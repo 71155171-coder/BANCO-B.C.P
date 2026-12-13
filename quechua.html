@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="qu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>BCP | Runasimi</title>
+ 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+  
+/* AVISO SUPERIOR */
+.aviso {
+    height: 45px;
+    background: linear-gradient(to right, #0033b3, #5011a0, #ed087d);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+}
+
+:root {
+    --azul: #0a2f9b;
+    --naranja: #ff7900;
+    --texto: #1f2a44;
+    --ancho: 1208px;
+}
+
+body {
+    font-family: "Segoe UI", Trebuchet MS, Arial, sans-serif;
+    color: var(--texto);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contenedor {
+    width: min(var(--ancho), 92%);
+    margin: 0 auto;
+}
+
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
+.barra-superior {
+    background: #f0f6fd;
+    height: 30px;
+    font-size: 12.5px;
+}
+
+.barra-superior .contenedor {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barra-superior nav {
+    display: flex;
+    gap: 46px;
+}
+
+.barra-superior nav a.activo {
+    border-bottom: 1px solid var(--texto);
+    padding-bottom: 2px;
+}
+
+.idiomas a.activo {
+    border-bottom: 2px solid var(--naranja);
+    padding-bottom: 2px;
+}
+
+/* =========================
+   ENCABEZADO
+========================= */
+
+.encabezado {
+    height: 64px;
+    background: white;
+    position: relative;
+    z-index: 20;
+}
+
+.encabezado .contenedor {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    color: var(--azul);
+    margin-right: 24px;
+}
+
+.logo span {
+    color: var(--naranja);
+}
+
+.menu-principal {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.item-menu {
+    position: relative;
+}
+
+.item-menu > button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--texto);
+    padding: 22px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.item-menu > button svg {
+    transition: transform .2s;
+}
+
+.item-menu:hover > button svg {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 62px;
+    left: 0;
+    min-width: 210px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    padding: 8px 0;
+}
+
+.item-menu:hover .submenu {
+    display: block;
+}
+
+.submenu a {
+    display: block;
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.submenu a:hover {
+    background: #eef3ff;
+    color: var(--azul);
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-buscar {
+    height: 40px;
+    min-width: 106px;
+    border-radius: 30px;
+    border: 2.5px solid transparent;
+    background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(90deg, #7a2a8f, #1b4fd1) border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.btn-abrir {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 30px;
+    border: 1px solid #9aa3b5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.btn-abrir:hover {
+    border-color: var(--azul);
+}
+
+.btn-banca {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 30px;
+    background: var(--naranja);
+    color: white;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .2s;
+}
+
+.btn-banca:hover {
+    background: #ff9631;
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+.portada {
+    background: #d9e8fa;
+    height: 440px;
+    position: relative;
+    overflow: hidden;
+}
+
+.portada .contenedor {
+    height: 100%;
+    position: relative;
+}
+
+.texto-portada {
+    position: absolute;
+    left: 0;
+    top: 78px;
+    width: 58%;
+}
+
+.texto-portada h1 {
+    font-size: 49px;
+    line-height: 1.17;
+    font-weight: 600;
+    color: var(--azul);
+    letter-spacing: .3px;
+    margin-bottom: 14px;
+}
+
+.texto-portada p {
+    font-size: 17px;
+    color: var(--azul);
+    margin-bottom: 26px;
+}
+
+.btn-kamachiy {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 23px;
+    border-radius: 30px;
+    background: var(--naranja);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-kamachiy:hover {
+    background: #ff9631;
+    transform: scale(1.04);
+}
+
+/* ILUSTRACIÓN */
+
+.ilustracion {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 560px;
+    height: 100%;
+}
+
+.mancha-naranja {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 400px;
+    height: 520px;
+    background: linear-gradient(160deg, #ff8a1f, #f2570c);
+    border-radius: 55% 45% 40% 60% / 40% 55% 45% 60%;
+    transform: rotate(-12deg);
+}
+
+.mancha-azul {
+    position: absolute;
+    left: 40px;
+    bottom: -90px;
+    width: 250px;
+    height: 250px;
+    background: #0b2a8c;
+    border-radius: 50%;
+}
+
+.promo {
+    position: absolute;
+    left: 110px;
+    top: 28px;
+    width: 280px;
+    height: 170px;
+    background: linear-gradient(135deg, #f26a1b, #b8420c);
+    border-radius: 6px;
+    transform: rotate(18deg);
+    padding: 18px 16px;
+    color: white;
+    font-size: 13px;
+    line-height: 1.3;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
+    z-index: 2;
+}
+
+.promo b {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.promo small {
+    display: block;
+    font-size: 9px;
+    margin-top: 8px;
+    opacity: .85;
+}
+
+.cupon {
+    position: absolute;
+    left: 255px;
+    top: 85px;
+    width: 140px;
+    height: 150px;
+    background: #fff;
+    border: 5px solid #f3e1d8;
+    border-radius: 12px;
+    transform: rotate(14deg);
+    z-index: 4;
+    text-align: center;
+    padding-top: 40px;
+    color: var(--azul);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .25);
+}
+
+.cupon .ganaste {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0a2f9b;
+}
+
+.cupon small {
+    display: block;
+    font-size: 10px;
+    margin-top: 6px;
+    padding: 0 12px;
+}
+
+.cupon .entrada {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 20px;
+    background: #f26a1b;
+    border-radius: 3px;
+}
+
+.billetes {
+    position: absolute;
+    left: 190px;
+    top: 255px;
+    z-index: 3;
+}
+
+.billete {
+    position: absolute;
+    width: 135px;
+    height: 70px;
+    border-radius: 5px;
+    background: linear-gradient(120deg, #b9d9e8, #6fa3b5);
+    border: 2px solid #d6e6ec;
+    transform: rotate(40deg);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .25);
+}
+
+.billete.dos {
+    left: 55px;
+    top: 15px;
+    background: linear-gradient(120deg, #cfe3d4, #82b79a);
+}
+
+.billete::after {
+    content: "100";
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #29546a;
+}
+
+.tarjeta-qore {
+    position: absolute;
+    left: 40px;
+    top: 150px;
+    width: 160px;
+    height: 245px;
+    background: linear-gradient(145deg, #f1d57a, #c9a23a 55%, #e6c866);
+    border-radius: 14px;
+    transform: rotate(14deg);
+    z-index: 5;
+    box-shadow: 0 14px 26px rgba(0, 0, 0, .3);
+    color: white;
+}
+
+.tarjeta-qore .bcp {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.tarjeta-qore .chip {
+    position: absolute;
+    top: 52px;
+    left: 18px;
+    width: 26px;
+    height: 20px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .55);
+}
+
+.tarjeta-qore .qore {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    font-size: 19px;
+    transform: rotate(-90deg);
+    transform-origin: left bottom;
+    bottom: 60px;
+    left: 18px;
+    display: none;
+}
+
+.tarjeta-qore .nombre {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    font-size: 18px;
+}
+
+.tarjeta-qore .visa {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-size: 21px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+/* DOTS + PAUSA */
+
+.dots {
+    position: absolute;
+    left: 558px;
+    bottom: 36px;
+    display: flex;
+    gap: 6px;
+    background: #9aa2b1;
+    border-radius: 20px;
+    padding: 6px 11px;
+    z-index: 8;
+}
+
+.dots button {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background: #e5e8ee;
+    cursor: pointer;
+    padding: 0;
+}
+
+.dots button.activo {
+    background: #0b4fe0;
+}
+
+.pausa {
+    position: absolute;
+    right: 0;
+    bottom: 36px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #6b7385;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 8;
+}
+
+/* =========================
+   SECCIÓN INFERIOR
+========================= */
+
+.inferior {
+    padding: 74px 0 100px;
+    background: linear-gradient(180deg, #f6f9fd, #fff 40%);
+}
+
+.inferior .contenedor {
+    display: flex;
+    gap: 60px;
+    justify-content: space-between;
+}
+
+.bloque-izq {
+    flex: 0 0 420px;
+}
+
+.bloque-izq h2 {
+    font-size: 31px;
+    font-weight: 500;
+    color: var(--azul);
+    line-height: 1.3;
+    margin-bottom: 44px;
+}
+
+.atajos {
+    display: flex;
+    gap: 14px;
+}
+
+.atajo {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(20, 40, 100, .14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    text-align: center;
+    transition: transform .2s;
+}
+
+.atajo:hover {
+    transform: translateY(-4px);
+}
+
+.atajo .ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e3edff;
+}
+
+.atajo .etiqueta {
+    position: absolute;
+    top: -9px;
+    left: 30px;
+    background: #0b4fe0;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 7px 7px 7px 0;
+}
+
+.tarjeta-espacio {
+    flex: 1;
+    max-width: 590px;
+    position: relative;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(20, 40, 100, .12);
+    padding: 52px 40px 40px 44px;
+    min-height: 190px;
+    overflow: visible;
+}
+
+.tarjeta-espacio .etiqueta-mi {
+    position: absolute;
+    top: -14px;
+    left: -2px;
+    background: #0b4fe0;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px 8px 8px 0;
+}
+
+.tarjeta-espacio h3 {
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--azul);
+    line-height: 1.3;
+    max-width: 380px;
+}
+
+.tarjeta-espacio .escudo {
+    position: absolute;
+    right: -10px;
+    top: 40px;
+    width: 120px;
+    filter: drop-shadow(0 0 14px rgba(70, 170, 255, .7));
+}
+
+.tarjeta-espacio .tarjeta-negra {
+    position: absolute;
+    right: -6px;
+    top: -26px;
+    width: 120px;
+    height: 74px;
+    background: linear-gradient(135deg, #2b3550, #0b1230);
+    border-radius: 7px;
+    transform: rotate(16deg);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+    padding: 10px;
+    z-index: 2;
+}
+
+/* =========================
+   BOTONES FLOTANTES
+========================= */
+
+.btn-config {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 30;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: #aeb8c9;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-chat {
+    position: fixed;
+    right: 12px;
+    bottom: 50px;
+    z-index: 30;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: var(--naranja);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1150px) {
+    .menu-principal {
+        display: none;
+    }
+
+    .logo {
+        flex: 1;
+    }
+
+    .texto-portada {
+        width: 60%;
+    }
+
+    .texto-portada h1 {
+        font-size: 40px;
+    }
+
+    .ilustracion {
+        transform: scale(.8);
+        transform-origin: top right;
+    }
+
+    .dots {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 800px) {
+    .barra-superior nav {
+        gap: 18px;
+    }
+
+    .btn-buscar,
+    .btn-abrir {
+        display: none;
+    }
+
+    .portada {
+        height: auto;
+        padding-bottom: 80px;
+    }
+
+    .portada .contenedor {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .texto-portada {
+        position: static;
+        width: 100%;
+        padding-top: 40px;
+    }
+
+    .texto-portada h1 {
+        font-size: 32px;
+    }
+
+    .ilustracion {
+        position: relative;
+        transform: scale(.7);
+        transform-origin: top center;
+        height: 400px;
+        margin: 10px auto -90px;
+    }
+
+    .dots {
+        bottom: 24px;
+    }
+
+    .pausa {
+        bottom: 20px;
+    }
+
+    .inferior .contenedor {
+        flex-direction: column;
+    }
+
+    .bloque-izq {
+        flex: none;
+    }
+
+    .tarjeta-espacio h3 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AVISO SUPERIOR -->
+<div class="aviso">
+    🎅 Ho, ho, kunan p'unchaw! Tarjeta de Crédito BCP nisqayki 👉 nisqa mañakuy
+    <span class="cerrar-aviso" onclick="this.parentElement.style.display='none'"></span>
+</div>
+
+<!-- BARRA SUPERIOR -->
+<div class="barra-superior">
+    <div class="contenedor">
+        <nav>
+            <a href="#" class="activo">Runakuna</a>
+            <a href="#">PyMES</a>
+            <a href="#">Empresakuna</a>
+        </nav>
+        <div class="idiomas">
+            <a href="index.html">Español</a> / <a href="quechua.html" class="activo">Runasimi</a>
+        </div>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<header class="encabezado">
+    <div class="contenedor">
+
+        <a href="index.html" class="logo"><span>›</span>BCP<span>›</span></a>
+
+        <nav class="menu-principal">
+
+            <div class="item-menu">
+                <button type="button">Rurukuna
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="obtener-tarjeta.html">Tarjetas de crédito</a>
+                    <a href="dinero-al-instante.html">Préstamos</a>
+                    <a href="#">Cuentas</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Soluciones Digitales nisqa
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="banca-por-internet.html">Banca por Internet</a>
+                    <a href="conocer.html">Mi Espacio BCP</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Beneficiokuna
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="#">Promociones</a>
+                    <a href="#">Descuentos</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Yanapakuy hina...
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="#">Preguntas frecuentes</a>
+                    <a href="#">Contáctanos</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <div class="acciones">
+
+            <button type="button" class="btn-buscar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0436c4" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+                Maskay
+            </button>
+
+            <a href="prestamos.html" class="btn-abrir">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7z"/></svg>
+                Abrir cuenta
+            </a>
+
+            <a href="banca-por-internet.html" class="btn-banca">
+                <svg width="14" height="15" viewBox="0 0 24 26" fill="white"><rect x="3" y="11" width="18" height="14" rx="3"/><path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="white" stroke-width="2.6"/></svg>
+                Banca en Línea nisqa
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+    <div class="contenedor">
+
+        <div class="texto-portada">
+            <h1>PedidosYa nisqapi huk cupón S/200 nisqakama ganay</h1>
+            <p>Qore Visa Tarjeta de Crédito nisqaykillata mañakuy</p>
+            <a href="obtener-tarjeta.html" class="btn-kamachiy">Kaypi kamachiy</a>
+        </div>
+
+        <div class="ilustracion" aria-hidden="true">
+
+            <div class="mancha-naranja"></div>
+            <div class="mancha-azul"></div>
+
+            <div class="promo">
+                ¡Tu nueva Tarjeta de Crédito BCP puede traerte un regalo esta Navidad!
+                <small>Rasca y descubre si ganaste un cupón de descuento en PedidosYa.</small>
+            </div>
+
+            <div class="cupon">
+                <div class="entrada"></div>
+                <div class="ganaste">¡GANASTE!</div>
+                <small>Un cupón de descuento en PedidosYa</small>
+            </div>
+
+            <div class="billetes">
+                <div class="billete"></div>
+                <div class="billete dos"></div>
+            </div>
+
+            <div class="tarjeta-qore">
+                <div class="bcp">›BCP›</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+        </div>
+
+        <div class="dots" id="dots">
+            <button type="button" aria-label="Diapositiva 1"></button>
+            <button type="button" aria-label="Diapositiva 2"></button>
+            <button type="button" aria-label="Diapositiva 3"></button>
+            <button type="button" aria-label="Diapositiva 4" class="activo"></button>
+        </div>
+
+        <button type="button" class="pausa" id="pausa" aria-label="Pausar">
+            <svg id="iconoPausa" width="16" height="16" viewBox="0 0 16 16" fill="white"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        </button>
+
+    </div>
+</section>
+
+<!-- SECCIÓN INFERIOR -->
+<section class="inferior">
+    <div class="contenedor">
+
+        <div class="bloque-izq">
+            <h2>¿Imatan kunan p'unchay ruwanayki?</h2>
+
+            <div class="atajos">
+                <a href="#" class="atajo"><span class="etiqueta">Sorteo</span><span class="ico"></span>Sorteo</a>
+                <a href="dinero-al-instante.html" class="atajo"><span class="ico"></span>Préstamos</a>
+                <a href="obtener-tarjeta.html" class="atajo"><span class="ico"></span>Tarjetas</a>
+                <a href="conocer.html" class="atajo"><span class="ico"></span>Cuentas</a>
+            </div>
+        </div>
+
+        <a href="conocer.html" class="tarjeta-espacio">
+            <span class="etiqueta-mi">Mi Espacio BCP</span>
+            <h3>¡Ñawpaqmanta aprobasqa ruruykikunata tariy!</h3>
+
+            <div class="tarjeta-negra">›BCP›</div>
+
+            <svg class="escudo" viewBox="0 0 80 92" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gEscudo" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#9fe0ff"/>
+                        <stop offset="1" stop-color="#2d7bff"/>
+                    </linearGradient>
+                </defs>
+                <path d="M40 3 L75 15 V45 C75 68 58 83 40 89 C22 83 5 68 5 45 V15 Z" fill="url(#gEscudo)"/>
+                <path d="M40 10 L68 19 V45 C68 63 54 76 40 82 Z" fill="rgba(255,255,255,.18)"/>
+                <path d="M24 46 L36 58 L57 34" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+        </a>
+
+    </div>
+</section>
+
+<!-- BOTONES FLOTANTES -->
+<button type="button" class="btn-config" aria-label="Configuración de accesibilidad">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3.4h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>
+</button>
+
+<button type="button" class="btn-chat" aria-label="Chat de ayuda">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#0a2f9b"><rect x="3" y="3" width="14" height="10" rx="2"/><rect x="7" y="9" width="14" height="10" rx="2" fill="#0a2f9b" stroke="#ff7900" stroke-width="1.5"/></svg>
+</button>
+
+<script>
+/* INDICADORES DE LA PORTADA */
+const puntos = document.querySelectorAll("#dots button");
+const botonPausa = document.getElementById("pausa");
+const iconoPausa = document.getElementById("iconoPausa");
+let actual = 3;
+let enPausa = false;
+
+function marcar(indice) {
+    puntos.forEach((p, i) => p.classList.toggle("activo", i === indice));
+    actual = indice;
+}
+
+puntos.forEach((p, i) => p.addEventListener("click", () => marcar(i)));
+
+setInterval(() => {
+    if (!enPausa) marcar((actual + 1) % puntos.length);
+}, 5000);
+
+botonPausa.addEventListener("click", () => {
+    enPausa = !enPausa;
+    iconoPausa.innerHTML = enPausa
+        ? '<path d="M4 2l10 6-10 6z"/>'
+        : '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>';
+    botonPausa.setAttribute("aria-label", enPausa ? "Reanudar" : "Pausar");
+});
+</script>
+
+</body>
+</html>
