@@ -1,0 +1,693 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Programa de Lealtad Qore | BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #101014;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ENCABEZADO */
+header {
+    height: 100px;
+    width: 100%;
+    background: linear-gradient(105deg, #17191f, #241c1d, #46231c);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(calc((100% - 1210px) / 2), 40px);
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+}
+
+.logo {
+    color: white;
+    font-size: 43px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    position: relative;
+    line-height: 1;
+}
+
+.logo small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 3px;
+    text-align: right;
+    margin-top: 3px;
+}
+
+.logo small span {
+    background: white;
+    color: #06419b;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: bold;
+    letter-spacing: 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: .2s;
+}
+
+nav a:hover {
+    opacity: .75;
+}
+
+nav .descuentos {
+    background: #fa5b43;
+    border: 1px solid #ff9b83;
+    padding: 14px 25px;
+    border-radius: 30px;
+}
+
+/* PORTADA */
+.hero {
+    min-height: 644px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 39% 20%, rgba(222,83,60,.85), transparent 35%),
+        radial-gradient(ellipse at 3% 23%, rgba(77,37,95,.65), transparent 35%),
+        radial-gradient(ellipse at 75% 100%, rgba(29,36,128,.85), transparent 45%),
+        linear-gradient(115deg, #101117 0%, #21191c 55%, #101014 100%);
+}
+
+/* DESTELLOS */
+.destello {
+    position: absolute;
+    color: #fff;
+    text-shadow: 0 0 9px white, 0 0 18px #ffc7d7;
+    font-size: 25px;
+    animation: brillar 2s infinite alternate;
+}
+
+.destello.d1 { top: 9%; left: 59%; font-size: 14px; }
+.destello.d2 { top: 15%; left: 71%; font-size: 29px; }
+.destello.d3 { top: 29%; left: 48%; font-size: 24px; }
+.destello.d4 { top: 36%; right: 12%; font-size: 25px; }
+.destello.d5 { bottom: 12%; right: 28%; font-size: 20px; }
+
+@keyframes brillar {
+    from { opacity: .35; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* MANCHA DE COLOR */
+.fondo-color {
+    position: absolute;
+    width: 1000px;
+    height: 600px;
+    right: 10%;
+    top: 80px;
+    border-radius: 50%;
+    background: linear-gradient(130deg, rgba(255,91,58,.5), rgba(29,43,130,.25), rgba(78,24,96,.35));
+    transform: rotate(-20deg);
+    filter: blur(18px);
+}
+
+/* CONTENIDO PRINCIPAL */
+.hero-contenido {
+    width: 1210px;
+    max-width: calc(100% - 60px);
+    min-height: 590px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.texto-hero {
+    width: 48%;
+    padding-bottom: 10px;
+}
+
+.texto-hero h1 {
+    font-size: 39px;
+    line-height: 1.22;
+    font-weight: 700;
+    margin-bottom: 42px;
+    letter-spacing: -.5px;
+}
+
+.texto-hero p {
+    font-size: 24px;
+    line-height: 1.35;
+    color: #f3f0f0;
+    margin-bottom: 25px;
+}
+
+.texto-hero p strong {
+    font-weight: bold;
+}
+
+.btn-conocer {
+    display: inline-block;
+    background: #fa6047;
+    border: 1px solid #ffad9b;
+    color: white;
+    padding: 11px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.btn-conocer:hover {
+    background: #ff795f;
+    transform: translateY(-2px);
+}
+
+/* TARJETAS QORE */
+.tarjetas {
+    position: absolute;
+    width: 540px;
+    height: 260px;
+    right: 5%;
+    top: 205px;
+    display: flex;
+    align-items: center;
+    perspective: 900px;
+}
+
+.tarjeta {
+    position: absolute;
+    width: 130px;
+    height: 225px;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 5px 15px 20px rgba(0,0,0,.5);
+    overflow: hidden;
+    padding: 12px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: rotateY(-8deg);
+    transition: .4s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-15px) rotateY(0);
+    z-index: 8;
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 20px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    left: -80px;
+    bottom: 20px;
+}
+
+.tarjeta .marca {
+    font-size: 16px;
+    font-weight: bold;
+    position: relative;
+    z-index: 2;
+}
+
+.tarjeta .chip {
+    width: 28px;
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #f3dba1, #a98d50);
+    position: absolute;
+    top: 70px;
+    right: 14px;
+    border: 1px solid #e5d2a0;
+}
+
+.tarjeta .nombre {
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.tarjeta .visa {
+    font-size: 19px;
+    font-weight: bold;
+    text-align: right;
+    font-style: italic;
+}
+
+.platinum {
+    left: 0;
+    background: linear-gradient(130deg, #999, #4b4b4b 55%, #222);
+}
+
+.signature {
+    left: 105px;
+    background: linear-gradient(130deg, #333, #050505 65%, #171717);
+}
+
+.classic {
+    left: 210px;
+    background: linear-gradient(130deg, #075bc6, #00318b 65%, #071d58);
+}
+
+.black {
+    left: 315px;
+    background: linear-gradient(130deg, #101018, #050505 65%, #35304d);
+}
+
+.gold {
+    left: 420px;
+    background: linear-gradient(130deg, #edc25a, #9c6d1e 65%, #48320f);
+}
+
+/* REFLEJO DE TARJETAS */
+.reflejo {
+    position: absolute;
+    width: 530px;
+    height: 70px;
+    right: 5%;
+    top: 455px;
+    display: flex;
+    filter: blur(2px);
+    opacity: .15;
+    transform: scaleY(-1);
+}
+
+.reflejo span {
+    width: 105px;
+    height: 55px;
+    margin-right: 3px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #999, #222);
+}
+
+/* VENTANA FLOTANTE */
+.popup {
+    position: fixed;
+    right: 30px;
+    top: 51%;
+    transform: translateY(-10%);
+    width: 300px;
+    min-height: 210px;
+    padding: 25px 22px 23px;
+    border-radius: 23px;
+    background: rgba(28,27,32,.92);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    z-index: 20;
+    backdrop-filter: blur(12px);
+}
+
+.cerrar-popup {
+    position: absolute;
+    right: 17px;
+    top: 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    font-weight: 300;
+}
+
+.mini-tarjeta {
+    width: 59px;
+    height: 58px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #075bc6, #050505, #fa5b43);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.popup p {
+    color: #dedade;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.btn-solicitar {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px 8px;
+    border-radius: 25px;
+    background: #fa6047;
+    border: 1px solid #ff9d8c;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* CONTROLES DEL CARRUSEL */
+.controles {
+    position: absolute;
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+}
+
+.indicadores {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 23px;
+    border-radius: 30px;
+    background: rgba(143,166,223,.38);
+}
+
+.indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.55);
+    border: none;
+    cursor: pointer;
+}
+
+.indicador.activo {
+    width: 21px;
+    border-radius: 8px;
+    background: #26344c;
+}
+
+.pausa {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(143,166,223,.45);
+    color: #17233d;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* CONFIGURACION */
+.ajustes {
+    position: fixed;
+    left: 15px;
+    bottom: 38px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #aab0b7;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    box-shadow: 0 2px 6px #555;
+    z-index: 30;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    header {
+        padding: 0 25px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .tarjetas {
+        right: -100px;
+        opacity: .7;
+    }
+
+    .texto-hero {
+        width: 65%;
+    }
+
+    .popup {
+        width: 260px;
+        right: 15px;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        height: 75px;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    nav a:nth-child(2) {
+        display: none;
+    }
+
+    nav .descuentos {
+        padding: 10px 13px;
+    }
+
+    .hero {
+        min-height: 700px;
+    }
+
+    .hero-contenido {
+        min-height: 650px;
+        align-items: flex-start;
+        padding-top: 90px;
+    }
+
+    .texto-hero {
+        width: 100%;
+    }
+
+    .texto-hero h1 {
+        font-size: 31px;
+        margin-bottom: 25px;
+    }
+
+    .texto-hero p {
+        font-size: 19px;
+    }
+
+    .tarjetas {
+        top: 360px;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%) scale(.65);
+        transform-origin: top center;
+    }
+
+    .reflejo {
+        display: none;
+    }
+
+    .popup {
+        top: auto;
+        bottom: 85px;
+        right: 12px;
+        width: 235px;
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .popup p {
+        font-size: 14px;
+    }
+
+    .controles {
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <a href="programa-lealtad-qore.html" style="text-decoration:none;color:white;">
+        <div class="logo">
+            Qore
+            <small>DEL <span>BCP</span></small>
+        </div>
+    </a>
+
+    <nav>
+        <a href="programa-lealtad-qore.html">Inicio</a>
+        <a href="#tarjetas">Tarjetas Qore</a>
+        <a href="#descuentos" class="descuentos">Descuentos</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+<section class="hero">
+
+    <div class="fondo-color"></div>
+
+    <!-- DESTELLOS -->
+    <span class="destello d1">✦</span>
+    <span class="destello d2">✦</span>
+    <span class="destello d3">✦</span>
+    <span class="destello d4">✦</span>
+    <span class="destello d5">✦</span>
+
+    <div class="hero-contenido">
+
+        <div class="texto-hero">
+            <h1>Más beneficios con las<br>Tarjetas Qore</h1>
+
+            <p>
+                <strong>Acumula puntos</strong> con cada compra y<br>
+                <strong>úsalos como dinero</strong>
+            </p>
+
+            <a href="#tarjetas" class="btn-conocer">
+                Conócelas aquí
+            </a>
+        </div>
+
+        <!-- TARJETAS -->
+        <div class="tarjetas" id="tarjetas">
+
+            <div class="tarjeta platinum">
+                <div class="marca">◢BCP</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+            <div class="tarjeta signature">
+                <div class="marca">◢BCP</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+            <div class="tarjeta classic">
+                <div class="marca">◢BCP</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+            <div class="tarjeta black">
+                <div class="marca">◢BCP</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+            <div class="tarjeta gold">
+                <div class="marca">◢BCP</div>
+                <div class="chip"></div>
+                <div class="nombre">Qore</div>
+                <div class="visa">VISA</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VENTANA DE SOLICITUD -->
+    <div class="popup" id="popup">
+        <button class="cerrar-popup" onclick="cerrarPopup()">×</button>
+
+        <div class="mini-tarjeta">Qore</div>
+
+        <p>¡Tu Tarjeta Qore te espera!</p>
+
+        <a href="tarjeta.html" class="btn-solicitar">
+            Solicita aquí tu tarjeta
+        </a>
+    </div>
+
+    <!-- CONTROLES -->
+    <div class="controles">
+
+        <div class="indicadores">
+            <button class="indicador activo" aria-label="Vitrina 1"></button>
+            <button class="indicador" aria-label="Vitrina 2"></button>
+            <button class="indicador" aria-label="Vitrina 3"></button>
+        </div>
+
+        <button class="pausa" id="pausa" aria-label="Pausar animación">Ⅱ</button>
+
+    </div>
+
+</section>
+
+<div class="ajustes">⚙</div>
+
+<script>
+function cerrarPopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+// Controles de los indicadores
+const indicadores = document.querySelectorAll(".indicador");
+
+indicadores.forEach((boton) => {
+    boton.addEventListener("click", () => {
+        indicadores.forEach(item => item.classList.remove("activo"));
+        boton.classList.add("activo");
+    });
+});
+
+// Control de pausa
+const pausa = document.getElementById("pausa");
+let pausado = false;
+
+pausa.addEventListener("click", () => {
+    pausado = !pausado;
+
+    if (pausado) {
+        pausa.textContent = "▶";
+        document.querySelectorAll(".destello").forEach(item => {
+            item.style.animationPlayState = "paused";
+        });
+    } else {
+        pausa.textContent = "Ⅱ";
+        document.querySelectorAll(".destello").forEach(item => {
+            item.style.animationPlayState = "running";
+        });
+    }
+});
+</script>
+
+</body>
+</html>

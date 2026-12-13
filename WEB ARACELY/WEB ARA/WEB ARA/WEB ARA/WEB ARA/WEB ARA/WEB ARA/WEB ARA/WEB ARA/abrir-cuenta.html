@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="imagenes/bcp.jpeg">
+    <title>Cuenta de Ahorros BCP | Abre tu cuenta</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #003478;
+        }
+
+
+        /* =================================
+           BARRA SUPERIOR
+        ================================= */
+
+        .barra {
+            height: 60px;
+            background: #003091;
+        }
+
+        .barra-contenedor {
+            width: 1286px;
+            max-width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .barra-izq {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            font-style: italic;
+            color: white;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #ff7800;
+            font-size: 34px;
+        }
+
+        .producto {
+            margin-left: 14px;
+            padding-left: 12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.6);
+            color: #c9d6f5;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .btn-recoger {
+            background: none;
+            border: 2px solid white;
+            border-radius: 22px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 10px 16px;
+            cursor: pointer;
+        }
+
+
+        /* =================================
+           PORTADA
+        ================================= */
+
+        .portada {
+            position: relative;
+            height: 450px;
+            background: #002b8f;
+            overflow: hidden;
+        }
+
+        .portada-contenedor {
+            width: 1286px;
+            max-width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            height: 100%;
+            align-items: center;
+        }
+
+        .slide.activo {
+            display: flex;
+        }
+
+        .slide-texto {
+            margin-left: 171px;
+            width: 480px;
+            position: relative;
+            z-index: 3;
+            color: white;
+        }
+
+        .slide-texto h1 {
+            font-size: 46px;
+            font-weight: normal;
+            line-height: 1.15;
+            margin: 0 0 12px;
+            max-width: 380px;
+        }
+
+        .slide-texto p {
+            font-size: 16px;
+            line-height: 1.75;
+            margin: 0 0 22px;
+        }
+
+        .btn-abrela {
+            background: #ff7800;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-abrela:hover {
+            background: #e66a00;
+        }
+
+        .ilustracion {
+            position: absolute;
+            top: 0;
+            right: -150px;
+            height: 100%;
+            width: auto;
+            z-index: 1;
+        }
+
+
+        /* FLECHAS */
+
+        .flecha-slide {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(160, 178, 225, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 4;
+        }
+
+        .flecha-slide svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #0033b3;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .flecha-slide.izq {
+            left: -85px;
+        }
+
+        .flecha-slide.der {
+            right: -85px;
+        }
+
+
+        /* =================================
+           PUNTOS Y PAUSA
+        ================================= */
+
+        .controles {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .puntos {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .puntos button {
+            width: 9px;
+            height: 9px;
+            border: none;
+            border-radius: 5px;
+            background: #dde3ee;
+            padding: 0;
+            cursor: pointer;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .puntos button.activo {
+            width: 32px;
+            background: #4a7df0;
+        }
+
+        .pausa {
+            width: 22px;
+            height: 22px;
+            border: none;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .pausa::before {
+            content: "";
+            width: 4px;
+            height: 15px;
+            background: #5d6b82;
+            box-shadow: 8px 0 0 #5d6b82;
+            margin-left: -8px;
+        }
+
+        .pausa.detenido::before {
+            width: 0;
+            height: 0;
+            background: none;
+            box-shadow: none;
+            margin-left: 3px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid #5d6b82;
+        }
+
+
+        /* =================================
+           ¿QUE TIPO DE CUENTA NECESITAS?
+        ================================= */
+
+        .tipos {
+            padding: 20px 20px 90px;
+            text-align: center;
+        }
+
+        .tipos h2 {
+            font-size: 30px;
+            font-weight: normal;
+            margin: 0 0 66px;
+        }
+
+        .tarjetas {
+            width: 870px;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            gap: 35px;
+        }
+
+        .tarjeta {
+            flex: 1;
+            background: white;
+            border-radius: 22px;
+            padding: 40px 34px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(0, 20, 80, 0.08);
+        }
+
+        .tarjeta h3 {
+            font-size: 24px;
+            margin: 0 0 12px;
+        }
+
+        .tarjeta p {
+            color: #344d70;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 24px;
+        }
+
+        .tarjeta button {
+            background: #ff7800;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+
+        /* =================================
+           BOTON DE AJUSTES
+        ================================= */
+
+        .btn-ajustes {
+            position: fixed;
+            left: 16px;
+            bottom: 28px;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            background: #8a919c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-ajustes svg {
+            width: 32px;
+            height: 32px;
+            fill: #eceef1;
+        }
+
+        .btn-ajustes svg .hueco {
+            fill: #8a919c;
+        }
+
+
+        @media (max-width: 1100px) {
+
+            .flecha-slide.izq { left: 10px; }
+            .flecha-slide.der { right: 10px; }
+            .slide-texto { margin-left: 70px; }
+        }
+
+        @media (max-width: 800px) {
+
+            .slide-texto { margin-left: 20px; width: 90%; }
+            .slide-texto h1 { font-size: 32px; }
+            .ilustracion { opacity: 0.3; }
+            .flecha-slide { display: none; }
+            .tarjetas { flex-direction: column; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- BARRA SUPERIOR -->
+<header class="barra">
+    <div class="barra-contenedor">
+
+        <div class="barra-izq">
+            <span class="logo"><span>›</span>BCP<span>›</span></span>
+            <span class="producto">Cuenta de Ahorros BCP</span>
+        </div>
+
+        <!-- Nivel 2: este botón no lleva a ninguna otra página -->
+        <button class="btn-recoger" type="button">Recoger Tarjeta</button>
+
+    </div>
+</header>
+
+
+<!-- PORTADA -->
+<section class="portada">
+
+    <div class="portada-contenedor">
+
+        <div class="slide activo">
+            <div class="slide-texto">
+                <h1>¡Ahorra y gana todos los meses!</h1>
+                <p>Abre tu cuenta gratis y participa en nuestras promociones mensuales</p>
+                <button class="btn-abrela" type="button">Ábrela aquí</button>
+            </div>
+        </div>
+
+        <div class="slide">
+            <div class="slide-texto">
+                <h1>Abre tu cuenta desde tu celular</h1>
+                <p>100% online, sin filas y en pocos minutos</p>
+                <button class="btn-abrela" type="button">Ábrela aquí</button>
+            </div>
+        </div>
+
+
+        <!-- ILUSTRACION -->
+        <svg class="ilustracion" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="naranja" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stop-color="#d2501b"/>
+                    <stop offset="0.55" stop-color="#b8503a"/>
+                    <stop offset="1" stop-color="#6d3a62"/>
+                </linearGradient>
+                <linearGradient id="azulDer" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a55c8"/>
+                    <stop offset="1" stop-color="#0b73e8"/>
+                </linearGradient>
+                <radialGradient id="brillo" cx="0.75" cy="0.85" r="0.5">
+                    <stop offset="0" stop-color="#6fb4ff" stop-opacity="0.9"/>
+                    <stop offset="1" stop-color="#6fb4ff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="tarjetaAzul" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#0a3fb0"/>
+                    <stop offset="1" stop-color="#0a5cd6"/>
+                </linearGradient>
+                <linearGradient id="pelo" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#e9e2da"/>
+                </linearGradient>
+                <linearGradient id="marron" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#d98a3e"/>
+                    <stop offset="1" stop-color="#a95a1c"/>
+                </linearGradient>
+                <clipPath id="recorteTarjeta">
+                    <rect x="-150" y="-95" width="300" height="190" rx="14"/>
+                </clipPath>
+            </defs>
+
+            <!-- fondo azul claro a la derecha -->
+            <rect x="500" y="0" width="300" height="450" fill="url(#azulDer)"/>
+            <rect x="500" y="0" width="300" height="450" fill="url(#brillo)"/>
+
+            <!-- mancha naranja -->
+            <path d="M0 0L545 0C560 140 525 320 465 450L300 450C262 380 235 305 192 232 142 148 62 68 0 0Z" fill="url(#naranja)"/>
+
+            <!-- sombra azul oscura abajo -->
+            <path d="M0 450C110 385 240 335 330 265L370 450Z" fill="#0a2f78" opacity="0.95"/>
+
+            <!-- tarjeta -->
+            <g transform="translate(618 168) rotate(29) scale(0.9)">
+                <rect x="-150" y="-95" width="300" height="190" rx="14" fill="url(#tarjetaAzul)"/>
+                <g clip-path="url(#recorteTarjeta)">
+                    <path d="M-30 110 L170 -30 L170 110 Z" fill="#ff4f0a"/>
+                </g>
+                <text x="-124" y="-48" font-family="Arial" font-weight="bold" font-style="italic" font-size="26" fill="white"><tspan fill="#ff7800">›</tspan>BCP<tspan fill="#ff7800">›</tspan></text>
+                <text x="-30" y="-52" font-family="Arial" font-style="italic" font-size="12" fill="white">Compras</text>
+                <rect x="-122" y="-20" width="44" height="34" rx="6" fill="#aab3c4"/>
+                <path d="M-122 -3h44M-100 -20v34" stroke="#8993a8" stroke-width="2"/>
+                <g fill="none" stroke="white" stroke-width="3" stroke-linecap="round">
+                    <path d="M95 -30q8 8 0 16"/>
+                    <path d="M104 -36q12 14 0 28"/>
+                    <path d="M113 -42q16 20 0 40"/>
+                </g>
+                <text x="48" y="64" font-family="Arial" font-weight="bold" font-style="italic" font-size="38" fill="white">VISA</text>
+                <text x="94" y="82" font-family="Arial" font-style="italic" font-size="12" fill="white">Débito</text>
+            </g>
+
+            <!-- cuerpo del cuy -->
+            <ellipse cx="325" cy="395" rx="150" ry="160" fill="url(#pelo)"/>
+            <path d="M190 330C170 380 190 440 230 450L300 450C250 420 230 380 250 330Z" fill="url(#marron)"/>
+            <path d="M420 330C455 380 440 430 410 450L340 450C395 420 410 380 395 330Z" fill="#f0ebe4"/>
+
+            <!-- oreja izquierda (marrón, caída) -->
+            <path d="M218 205C170 215 150 270 165 305 175 330 215 335 240 300 262 268 262 218 218 205Z" fill="url(#marron)"/>
+
+            <!-- cabeza -->
+            <ellipse cx="325" cy="210" rx="108" ry="92" fill="url(#pelo)"/>
+
+            <!-- mancha marrón de la frente y oreja derecha -->
+            <path d="M255 150C275 105 345 90 395 120 410 130 408 150 392 156 360 140 310 142 275 175Z" fill="url(#marron)"/>
+            <path d="M385 125C410 105 450 118 452 150 453 178 420 190 398 168 384 154 378 134 385 125Z" fill="url(#marron)"/>
+
+            <!-- mejillas -->
+            <ellipse cx="270" cy="250" rx="36" ry="30" fill="#ffffff" opacity="0.8"/>
+            <ellipse cx="385" cy="250" rx="40" ry="30" fill="#ffffff" opacity="0.8"/>
+
+            <!-- ojos -->
+            <ellipse cx="282" cy="198" rx="12" ry="14" fill="#1c1410"/>
+            <ellipse cx="368" cy="190" rx="12" ry="14" fill="#1c1410"/>
+            <circle cx="278" cy="192" r="4" fill="white"/>
+            <circle cx="364" cy="184" r="4" fill="white"/>
+
+            <!-- nariz y boca -->
+            <ellipse cx="332" cy="232" rx="26" ry="19" fill="#e8a8a0"/>
+            <ellipse cx="324" cy="228" rx="5" ry="4" fill="#b86f68"/>
+            <ellipse cx="342" cy="228" rx="5" ry="4" fill="#b86f68"/>
+            <path d="M332 250v14" stroke="#b86f68" stroke-width="3" stroke-linecap="round"/>
+            <rect x="322" y="262" width="12" height="20" rx="3" fill="white" stroke="#cfc6bb" stroke-width="2"/>
+            <rect x="335" y="262" width="12" height="20" rx="3" fill="white" stroke="#cfc6bb" stroke-width="2"/>
+
+            <!-- pata izquierda en la mejilla -->
+            <path d="M232 300C216 285 232 262 250 270 262 276 262 292 252 306 246 314 238 312 232 300Z" fill="#fbf8f4" stroke="#e0d9cf" stroke-width="2"/>
+            <path d="M230 292l-12-16M238 286l-8-20M246 282l-2-20" stroke="#e0d9cf" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- pata derecha levantada -->
+            <path d="M405 300C440 280 470 240 478 205 482 186 500 186 504 204 508 230 490 280 448 322Z" fill="#fbf8f4" stroke="#e0d9cf" stroke-width="2"/>
+            <path d="M478 205l-4-24M492 204l6-22M502 214l12-16" stroke="#e0d9cf" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+
+
+        <!-- FLECHAS -->
+        <button class="flecha-slide izq" id="anterior" type="button" aria-label="Anterior">
+            <svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg>
+        </button>
+
+        <button class="flecha-slide der" id="siguiente" type="button" aria-label="Siguiente">
+            <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PUNTOS Y PAUSA -->
+<div class="controles">
+
+    <div class="puntos">
+        <button class="activo" aria-label="Diapositiva 1"></button>
+        <button aria-label="Diapositiva 2"></button>
+    </div>
+
+    <button class="pausa" id="pausa" type="button" aria-label="Pausar"></button>
+
+</div>
+
+
+<!-- ¿QUE TIPO DE CUENTA NECESITAS? -->
+<section class="tipos">
+
+    <h2>¿Qué tipo de cuenta necesitas?</h2>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h3>Cuenta de Ahorros</h3>
+            <p>Ahorra con tu tarjeta de débito y participa en los sorteos mensuales.</p>
+            <button type="button">Abrir cuenta</button>
+        </div>
+
+        <div class="tarjeta">
+            <h3>Cuenta Sueldo</h3>
+            <p>Recibe tu sueldo y accede a beneficios exclusivos todos los meses.</p>
+            <button type="button">Abrir cuenta</button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOTON DE AJUSTES -->
+<button class="btn-ajustes" type="button" aria-label="Configuración">
+    <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="6.5"/>
+        <rect x="10" y="1.5" width="4" height="5" rx="1"/>
+        <rect x="10" y="17.5" width="4" height="5" rx="1"/>
+        <rect x="1.5" y="10" width="5" height="4" rx="1"/>
+        <rect x="17.5" y="10" width="5" height="4" rx="1"/>
+        <rect x="10" y="1.5" width="4" height="5" rx="1" transform="rotate(45 12 12)"/>
+        <rect x="10" y="17.5" width="4" height="5" rx="1" transform="rotate(45 12 12)"/>
+        <rect x="1.5" y="10" width="5" height="4" rx="1" transform="rotate(45 12 12)"/>
+        <rect x="17.5" y="10" width="5" height="4" rx="1" transform="rotate(45 12 12)"/>
+        <circle class="hueco" cx="12" cy="12" r="3"/>
+    </svg>
+</button>
+
+
+<script>
+
+// CARRUSEL
+const slides = document.querySelectorAll(".slide");
+const puntos = document.querySelectorAll(".puntos button");
+const botonPausa = document.getElementById("pausa");
+
+let actual = 0;
+let corriendo = true;
+let reloj;
+
+function mostrar(i) {
+    actual = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle("activo", n === actual));
+    puntos.forEach((p, n) => p.classList.toggle("activo", n === actual));
+}
+
+function arrancar() {
+    clearInterval(reloj);
+    if (corriendo) {
+        reloj = setInterval(() => mostrar(actual + 1), 5000);
+    }
+}
+
+document.getElementById("anterior").addEventListener("click", () => { mostrar(actual - 1); arrancar(); });
+document.getElementById("siguiente").addEventListener("click", () => { mostrar(actual + 1); arrancar(); });
+puntos.forEach((p, i) => p.addEventListener("click", () => { mostrar(i); arrancar(); }));
+
+botonPausa.addEventListener("click", () => {
+    corriendo = !corriendo;
+    botonPausa.classList.toggle("detenido", !corriendo);
+    arrancar();
+});
+
+arrancar();
+
+</script>
+
+</body>
+</html>

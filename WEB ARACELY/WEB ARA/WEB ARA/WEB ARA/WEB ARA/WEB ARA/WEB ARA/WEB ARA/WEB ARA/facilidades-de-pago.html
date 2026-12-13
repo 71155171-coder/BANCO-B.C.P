@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Facilidades de Pago | BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #0a2f9b;
+    --naranja: #ff7900;
+    --texto: #1f2a44;
+    --ancho: 1208px;
+}
+
+body {
+    font-family: "Segoe UI", Trebuchet MS, Arial, sans-serif;
+    color: var(--texto);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contenedor {
+    width: min(var(--ancho), 92%);
+    margin: 0 auto;
+}
+
+/* =========================
+   BARRA SUPERIOR
+========================= */
+
+.barra-superior {
+    background: #f0f6fd;
+    height: 27px;
+    font-size: 12.5px;
+}
+
+.barra-superior .contenedor {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.barra-superior nav {
+    display: flex;
+    gap: 46px;
+}
+
+.barra-superior nav a.activo {
+    border-bottom: 1px solid var(--texto);
+    padding-bottom: 2px;
+}
+
+.idiomas a:first-child {
+    border-bottom: 2px solid var(--naranja);
+    padding-bottom: 2px;
+}
+
+/* =========================
+   ENCABEZADO
+========================= */
+
+.encabezado {
+    height: 63px;
+    background: white;
+    position: relative;
+    z-index: 20;
+}
+
+.encabezado .contenedor {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    color: var(--azul);
+    margin-right: 26px;
+}
+
+.logo span {
+    color: var(--naranja);
+}
+
+.menu-principal {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+}
+
+.item-menu {
+    position: relative;
+}
+
+.item-menu > button {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--texto);
+    padding: 21px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.item-menu > button svg {
+    transition: transform .2s;
+}
+
+.item-menu:hover > button svg {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 61px;
+    left: 0;
+    min-width: 210px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    padding: 8px 0;
+}
+
+.item-menu:hover .submenu {
+    display: block;
+}
+
+.submenu a {
+    display: block;
+    padding: 10px 18px;
+    font-size: 14px;
+}
+
+.submenu a:hover {
+    background: #eef3ff;
+    color: var(--azul);
+}
+
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-buscar {
+    height: 40px;
+    min-width: 102px;
+    border-radius: 30px;
+    border: 2.5px solid transparent;
+    background:
+        linear-gradient(white, white) padding-box,
+        linear-gradient(90deg, #7a2a8f, #1b4fd1) border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.btn-abrir {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 30px;
+    border: 1px solid #9aa3b5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.btn-abrir:hover {
+    border-color: var(--azul);
+}
+
+.btn-banca {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 30px;
+    background: var(--naranja);
+    color: white;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: .2s;
+}
+
+.btn-banca:hover {
+    background: #ff9631;
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+.portada {
+    position: relative;
+    height: 344px;
+    overflow: hidden;
+    background: #03339c;
+}
+
+.portada .fondo-derecho {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.portada .contenedor {
+    position: relative;
+    height: 100%;
+    z-index: 3;
+}
+
+.texto-portada {
+    position: absolute;
+    left: 0;
+    top: 92px;
+    color: white;
+}
+
+.texto-portada h1 {
+    font-size: 49px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.texto-portada p {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.btn-ayuda {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 23px;
+    border-radius: 30px;
+    background: var(--naranja);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-ayuda:hover {
+    background: #ff9631;
+    transform: scale(1.04);
+}
+
+/* =========================
+   MIGAS DE PAN
+========================= */
+
+.migas {
+    padding: 22px 0 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #8590a6;
+    border-bottom: 1px solid #dcdfe6;
+}
+
+.migas a:hover {
+    text-decoration: underline;
+}
+
+.migas .actual {
+    color: var(--texto);
+}
+
+/* =========================
+   BLOQUE DE CONSULTA
+========================= */
+
+.bloque {
+    margin: 60px 0 100px;
+    background: #eaf2ff;
+    border-radius: 36px 36px 28px 28px;
+    padding: 80px 80px 70px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.bloque h2 {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--azul);
+    max-width: 520px;
+    padding-top: 10px;
+}
+
+.tarjeta-form {
+    flex: 0 0 450px;
+    background: white;
+    border-radius: 20px;
+    padding: 38px 38px 40px;
+    margin-top: -20px;
+}
+
+.campo {
+    display: flex;
+    height: 50px;
+    border: 1px solid #8a94a8;
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+}
+
+.campo:focus-within {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 2px rgba(10, 47, 155, .15);
+}
+
+.campo select {
+    width: 84px;
+    border: none;
+    border-right: 1px solid #8a94a8;
+    background: white;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto);
+    padding: 0 6px 0 16px;
+    cursor: pointer;
+    outline: none;
+}
+
+.campo input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 0 16px;
+    font-size: 16px;
+    color: var(--texto);
+    font-family: inherit;
+}
+
+.campo input::placeholder {
+    color: #7b8497;
+}
+
+.btn-continuar {
+    display: block;
+    margin: 28px auto 0;
+    width: 220px;
+    height: 44px;
+    border: none;
+    border-radius: 25px;
+    background: #eef0f4;
+    color: #a3a9b7;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: not-allowed;
+    transition: .25s;
+}
+
+.btn-continuar.activo {
+    background: var(--naranja);
+    color: white;
+    cursor: pointer;
+}
+
+.btn-continuar.activo:hover {
+    background: #ff9631;
+}
+
+.mensaje {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 14px;
+    min-height: 20px;
+    color: #0a7a3d;
+}
+
+/* =========================
+   BOTÓN FLOTANTE
+========================= */
+
+.btn-config {
+    position: fixed;
+    left: 13px;
+    bottom: 48px;
+    z-index: 30;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: #aeb8c9;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+    .menu-principal {
+        display: none;
+    }
+
+    .logo {
+        flex: 1;
+    }
+
+    .texto-portada h1 {
+        font-size: 38px;
+    }
+
+    .bloque {
+        padding: 60px 40px;
+        flex-direction: column;
+    }
+
+    .tarjeta-form {
+        flex: none;
+        width: 100%;
+        max-width: 450px;
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 800px) {
+    .barra-superior nav {
+        gap: 18px;
+    }
+
+    .btn-buscar,
+    .btn-abrir {
+        display: none;
+    }
+
+    .portada {
+        height: 300px;
+    }
+
+    .texto-portada {
+        top: 60px;
+    }
+
+    .texto-portada h1 {
+        font-size: 30px;
+    }
+
+    .texto-portada p {
+        font-size: 16px;
+    }
+
+    .bloque {
+        padding: 40px 22px;
+        margin: 36px 0 70px;
+    }
+
+    .bloque h2 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BARRA SUPERIOR -->
+<div class="barra-superior">
+    <div class="contenedor">
+        <nav>
+            <a href="#" class="activo">Personas</a>
+            <a href="#">PyMES</a>
+            <a href="#">Empresas</a>
+        </nav>
+        <div class="idiomas">
+            <a href="index.html">Español</a> / <a href="quechua.html">Quechua</a>
+        </div>
+    </div>
+</div>
+
+<!-- ENCABEZADO -->
+<header class="encabezado">
+    <div class="contenedor">
+
+        <a href="index.html" class="logo"><span>›</span>BCP<span>›</span></a>
+
+        <nav class="menu-principal">
+
+            <div class="item-menu">
+                <button type="button">Productos
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="obtener-tarjeta.html">Tarjetas de crédito</a>
+                    <a href="dinero-al-instante.html">Préstamos</a>
+                    <a href="#">Cuentas</a>
+                    <a href="#">Seguros</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Soluciones Digitales
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="banca-por-internet.html">Banca por Internet</a>
+                    <a href="conocer.html">Mi Espacio BCP</a>
+                    <a href="#">Yape</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Beneficios
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="#">Promociones</a>
+                    <a href="#">Descuentos</a>
+                </div>
+            </div>
+
+            <div class="item-menu">
+                <button type="button">Ayuda y Educación
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="#1f2a44" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l5 5 5-5"/></svg>
+                </button>
+                <div class="submenu">
+                    <a href="centro-ayuda.html">Centro de Ayuda</a>
+                    <a href="cursos-virtuales-abc.html">Cursos virtuales ABC</a>
+                    <a href="facilidades-de-pago.html">Facilidades de pago</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <div class="acciones">
+
+            <button type="button" class="btn-buscar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0436c4" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12.5" r="6.5"/><path d="M17 17.5L22 22"/><path d="M4 3v5M1.5 5.5h5" stroke-width="2"/></svg>
+                Buscar
+            </button>
+
+            <a href="prestamos.html" class="btn-abrir">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1f2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7z"/></svg>
+                Abrir cuenta
+            </a>
+
+            <a href="banca-por-internet.html" class="btn-banca">
+                <svg width="14" height="15" viewBox="0 0 24 26" fill="white"><rect x="3" y="11" width="18" height="14" rx="3"/><path d="M7 11V8a5 5 0 0110 0v3" fill="none" stroke="white" stroke-width="2.6"/></svg>
+                Banca por Internet
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- PORTADA -->
+<section class="portada">
+
+    <!-- Ilustración de fondo hecha con SVG -->
+    <svg class="fondo-derecho" viewBox="0 0 1600 344" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+            <linearGradient id="gGris" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#cfd8e6"/>
+                <stop offset="1" stop-color="#e8edf3"/>
+            </linearGradient>
+            <linearGradient id="gNaranja" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff6a14"/>
+                <stop offset="1" stop-color="#e84a05"/>
+            </linearGradient>
+        </defs>
+
+        <!-- zona clara de la derecha -->
+        <rect x="900" y="0" width="700" height="344" fill="url(#gGris)"/>
+
+        <!-- mancha naranja -->
+        <path d="M770 0 H1180 L1120 60 C1000 120 940 180 900 250 C850 320 800 340 700 344 C760 300 800 230 780 160 C760 90 700 50 770 0Z" fill="url(#gNaranja)"/>
+
+        <!-- onda azul sobre la zona clara -->
+        <path d="M0 0 H770 C700 40 780 100 860 150 C960 215 960 290 880 344 H0Z" fill="#03339c"/>
+        <path d="M770 0 C700 40 780 100 860 150 C960 215 960 290 880 344 H1000 C1080 290 1040 200 940 140 C860 90 810 40 850 0Z" fill="#0a45c8" opacity=".55"/>
+
+        <!-- mesa -->
+        <path d="M930 344 L1000 316 H1360 L1400 344Z" fill="#f4f6f9"/>
+
+        <!-- horno -->
+        <g transform="translate(985 12)">
+            <rect width="225" height="238" rx="6" fill="#4a4d52"/>
+            <rect x="0" y="0" width="225" height="52" rx="6" fill="#2f3135"/>
+            <g fill="#c9ccd1">
+                <circle cx="25" cy="30" r="9"/><circle cx="50" cy="30" r="9"/>
+                <circle cx="105" cy="30" r="9"/><circle cx="127" cy="30" r="9"/>
+                <circle cx="150" cy="30" r="9"/><circle cx="173" cy="30" r="9"/>
+            </g>
+            <rect x="0" y="58" width="225" height="5" fill="#d9dce2"/>
+            <rect x="14" y="76" width="180" height="120" rx="4" fill="#3b3e43" stroke="#222" stroke-width="2"/>
+            <rect x="24" y="88" width="160" height="90" rx="3" fill="#2b2d31"/>
+        </g>
+
+        <!-- caja registradora azul -->
+        <g transform="translate(940 255)">
+            <rect x="0" y="40" width="85" height="45" rx="3" fill="#1d88e8"/>
+            <rect x="14" y="14" width="42" height="34" rx="3" fill="#0a64c8"/>
+            <rect x="10" y="0" width="26" height="14" rx="2" fill="#0a64c8"/>
+        </g>
+
+        <!-- mujer -->
+        <g transform="translate(1050 205)">
+            <path d="M0 140 C-4 95 22 70 52 70 C82 70 108 95 104 140Z" fill="#e8c880"/>
+            <path d="M12 140 C14 100 30 88 52 88 C74 88 90 100 92 140Z" fill="#7a4a2a"/>
+            <ellipse cx="52" cy="38" rx="30" ry="34" fill="#b8754a"/>
+            <path d="M18 40 C10 -6 94 -6 86 40 C84 14 66 8 52 8 C38 8 20 14 18 40Z" fill="#241008"/>
+        </g>
+
+        <!-- hombre -->
+        <g transform="translate(1160 140)">
+            <path d="M0 204 C-6 150 24 112 62 112 C100 112 128 150 122 204Z" fill="#6aa4dc"/>
+            <path d="M52 112 L62 150 L72 112Z" fill="#ffffff"/>
+            <ellipse cx="64" cy="58" rx="30" ry="36" fill="#a8683c"/>
+            <path d="M32 54 C28 8 100 8 96 54 C92 30 76 24 64 24 C50 24 36 30 32 54Z" fill="#1c0e06"/>
+            <path d="M44 64 C50 80 78 80 84 64 C84 76 70 86 64 86 C56 86 44 76 44 64Z" fill="#2a1408"/>
+        </g>
+
+        <!-- pastel -->
+        <g transform="translate(1235 345)">
+            <ellipse cx="45" cy="-6" rx="60" ry="8" fill="#ffffff"/>
+            <path d="M5 -10 C5 -40 85 -40 85 -10Z" fill="#3a2a22"/>
+            <ellipse cx="45" cy="-26" rx="38" ry="8" fill="#5a4034"/>
+        </g>
+
+        <!-- electrodoméstico difuso -->
+        <rect x="1390" y="215" width="200" height="130" fill="#9aa1ad" opacity=".55"/>
+        <rect x="1470" y="240" width="130" height="104" fill="#b8bec8" opacity=".6"/>
+    </svg>
+
+    <div class="contenedor">
+        <div class="texto-portada">
+            <h1>Facilidades de pago BCP</h1>
+            <p>Te damos una mano con Tarjeta o Préstamo BCP</p>
+            <a href="#consulta" class="btn-ayuda">Solicita ayuda</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- MIGAS DE PAN -->
+<div class="contenedor">
+    <div class="migas">
+        <a href="index.html">Inicio</a>
+        <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="#8590a6" stroke-width="1.2" stroke-linecap="round"><path d="M2 2l4 4-4 4"/></svg>
+        <span class="actual">Facilidades de Pago</span>
+    </div>
+</div>
+
+<!-- BLOQUE DE CONSULTA -->
+<div class="contenedor">
+    <section class="bloque" id="consulta">
+
+        <h2>Tu tranquilidad es nuestra prioridad</h2>
+
+        <div class="tarjeta-form">
+            <div class="campo">
+                <select id="tipoDoc" aria-label="Tipo de documento">
+                    <option value="DNI">DNI</option>
+                    <option value="CE">CE</option>
+                    <option value="PAS">PAS</option>
+                </select>
+                <input type="text" id="nroDoc" placeholder="Nro Documento" maxlength="8" inputmode="numeric" autocomplete="off">
+            </div>
+
+            <button type="button" class="btn-continuar" id="continuar" disabled>Continuar</button>
+            <p class="mensaje" id="mensaje"></p>
+        </div>
+
+    </section>
+</div>
+
+<!-- BOTÓN FLOTANTE -->
+<button type="button" class="btn-config" aria-label="Configuración de accesibilidad">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 00-1.7-1L15 3.4h-4l-.4 2.6a7.6 7.6 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 000 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 001.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 001.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>
+</button>
+
+<script>
+const tipoDoc = document.getElementById("tipoDoc");
+const nroDoc = document.getElementById("nroDoc");
+const continuar = document.getElementById("continuar");
+const mensaje = document.getElementById("mensaje");
+
+function validar() {
+    const largo = tipoDoc.value === "DNI" ? 8 : 6;
+    const listo = nroDoc.value.trim().length >= largo;
+    continuar.disabled = !listo;
+    continuar.classList.toggle("activo", listo);
+    mensaje.textContent = "";
+}
+
+tipoDoc.addEventListener("change", () => {
+    nroDoc.value = "";
+    nroDoc.maxLength = tipoDoc.value === "DNI" ? 8 : 12;
+    nroDoc.inputMode = tipoDoc.value === "PAS" ? "text" : "numeric";
+    validar();
+});
+
+nroDoc.addEventListener("input", () => {
+    if (tipoDoc.value === "DNI") {
+        nroDoc.value = nroDoc.value.replace(/\D/g, "");
+    }
+    validar();
+});
+
+continuar.addEventListener("click", () => {
+    mensaje.textContent = "Documento recibido. (Aquí iría el siguiente paso.)";
+});
+</script>
+
+</body>
+</html>

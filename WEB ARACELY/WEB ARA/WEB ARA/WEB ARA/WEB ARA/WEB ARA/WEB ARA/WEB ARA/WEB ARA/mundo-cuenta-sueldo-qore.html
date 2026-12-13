@@ -1,0 +1,635 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Descuentos Qore | BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 90% 15%, rgba(130, 56, 35, .55), transparent 35%),
+        radial-gradient(ellipse at 70% 85%, rgba(10, 35, 110, .65), transparent 45%),
+        linear-gradient(110deg, #11151e, #21191a 65%, #17151b);
+    min-height: 100vh;
+}
+
+/* ENCABEZADO */
+header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(calc((100% - 1210px) / 2), 35px);
+    background: rgba(17, 17, 22, .5);
+    box-shadow: 0 5px 20px rgba(0,0,0,.12);
+}
+
+.logo {
+    color: white;
+    font-size: 43px;
+    font-weight: 300;
+    letter-spacing: -3px;
+    text-decoration: none;
+}
+
+.logo small {
+    display: block;
+    text-align: right;
+    font-size: 7px;
+    letter-spacing: 3px;
+    margin-top: -3px;
+}
+
+.logo small span {
+    background: white;
+    color: #06419b;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+}
+
+nav .descuentos {
+    background: #fa6047;
+    border: 1px solid #ffad9b;
+    padding: 14px 25px;
+    border-radius: 30px;
+}
+
+/* CONTENEDOR */
+.contenedor {
+    max-width: 1210px;
+    width: calc(100% - 40px);
+    margin: auto;
+}
+
+/* BUSCADOR */
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.campo-busqueda {
+    height: 49px;
+    flex: 1;
+    border: 1px solid #b8bdc9;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    padding: 0 13px;
+    gap: 12px;
+    background: rgba(255,255,255,.02);
+}
+
+.lupa {
+    font-size: 24px;
+}
+
+.campo-busqueda input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.campo-busqueda input::placeholder {
+    color: #c4c8d2;
+}
+
+.btn-buscar {
+    height: 49px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 9px;
+    background: #fa6047;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.nivel {
+    margin-left: 90px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 15px;
+}
+
+.nivel-icono {
+    background: rgba(255,255,255,.18);
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.nivel span:last-child {
+    color: #fa6047;
+    font-size: 22px;
+}
+
+/* CATEGORÍAS */
+.categorias {
+    display: flex;
+    gap: 37px;
+    margin-top: 67px;
+    margin-left: 3px;
+    flex-wrap: wrap;
+}
+
+.categoria {
+    width: 55px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.categoria .circulo {
+    width: 48px;
+    height: 48px;
+    background: white;
+    color: #62666d;
+    border-radius: 50%;
+    margin: auto auto 9px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    transition: .2s;
+}
+
+.categoria:hover .circulo,
+.categoria.activa .circulo {
+    background: #fa6047;
+    color: white;
+}
+
+/* CUERPO DE RESULTADOS */
+.resultados {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    gap: 68px;
+    margin-top: 63px;
+    padding-bottom: 60px;
+}
+
+/* FILTROS */
+.filtros {
+    background: rgba(45, 45, 46, .65);
+    border-radius: 17px 17px 0 0;
+    padding: 30px 20px;
+    min-height: 500px;
+}
+
+.filtros h2 {
+    font-size: 20px;
+    margin-bottom: 33px;
+}
+
+.filtros h3 {
+    font-size: 16px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    font-size: 14px;
+}
+
+.pastilla {
+    background: #555658;
+    padding: 8px 12px;
+    border-radius: 25px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+    color: white;
+}
+
+.pastilla:hover {
+    background: #fa6047;
+}
+
+.filtros hr {
+    border: none;
+    border-top: 1px solid #686868;
+    margin: 32px 0 39px;
+}
+
+.filtros label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+}
+
+.filtros input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #fa6047;
+}
+
+/* TARJETAS */
+.lista-comercios {
+    min-width: 0;
+}
+
+.total {
+    font-size: 14px;
+    margin: 3px 0 18px;
+}
+
+.grid-comercios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 31px;
+}
+
+.comercio {
+    background: #303033;
+    border-radius: 15px;
+    overflow: hidden;
+    min-width: 0;
+    transition: .25s;
+    cursor: pointer;
+}
+
+.comercio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,.3);
+}
+
+.comercio img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+}
+
+.info-comercio {
+    padding: 16px 15px 18px;
+}
+
+.nombre {
+    font-size: 14px;
+    color: #d5d5d8;
+    margin-bottom: 7px;
+}
+
+.descuento {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* CONFIGURACIÓN */
+.ajustes {
+    position: fixed;
+    left: 15px;
+    bottom: 40px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #aab0b7;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    box-shadow: 0 2px 6px #555;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .resultados {
+        grid-template-columns: 220px 1fr;
+        gap: 25px;
+    }
+
+    .grid-comercios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nivel {
+        margin-left: 15px;
+    }
+
+    .categorias {
+        gap: 22px;
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 0 15px;
+        height: 80px;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    nav a:nth-child(2) {
+        display: none;
+    }
+
+    nav .descuentos {
+        padding: 10px 12px;
+    }
+
+    .buscador {
+        flex-wrap: wrap;
+    }
+
+    .campo-busqueda {
+        flex-basis: 100%;
+    }
+
+    .nivel {
+        margin-left: auto;
+    }
+
+    .categorias {
+        margin-top: 35px;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .resultados {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .filtros {
+        min-height: auto;
+    }
+
+    .grid-comercios {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .comercio img {
+        height: 110px;
+    }
+
+    .descuento {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="programa-lealtad-qore.html" class="logo">
+        Qore
+        <small>DEL <span>BCP</span></small>
+    </a>
+
+    <nav>
+        <a href="programa-lealtad-qore.html">Inicio</a>
+        <a href="#tarjetas">Tarjetas Qore</a>
+        <a href="mundo-cuenta-sueldo-qore.html" class="descuentos">Descuentos</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+
+    <!-- BUSCADOR -->
+    <div class="buscador">
+        <div class="campo-busqueda">
+            <span class="lupa">⌕</span>
+            <input type="text" id="buscarComercio"
+                placeholder="Ingresa un nombre de comercio">
+        </div>
+
+        <button class="btn-buscar" onclick="buscar()">Buscar</button>
+
+        <div class="nivel">
+            <span class="nivel-icono">✕</span>
+            <span>Nivel 1</span>
+            <span>⌄</span>
+        </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="categorias">
+        <div class="categoria activa" onclick="filtrarCategoria(this,'Restaurantes')">
+            <div class="circulo">⚒</div>
+            Restaurantes
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Bar y café')">
+            <div class="circulo">☕</div>
+            Bar y café
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Hogar')">
+            <div class="circulo">⌂</div>
+            Hogar
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Clóset')">
+            <div class="circulo">♧</div>
+            Clóset
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Viajes')">
+            <div class="circulo">✈</div>
+            Viajes
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Bienestar')">
+            <div class="circulo">✚</div>
+            Bienestar
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Educación')">
+            <div class="circulo">▣</div>
+            Educación
+        </div>
+
+        <div class="categoria" onclick="filtrarCategoria(this,'Otros')">
+            <div class="circulo">▦</div>
+            Otros
+        </div>
+    </div>
+
+    <!-- RESULTADOS -->
+    <section class="resultados">
+
+        <!-- FILTROS -->
+        <aside class="filtros">
+            <h2>Filtrar por</h2>
+
+            <h3>Tipo de beneficios</h3>
+
+            <div class="opcion">
+                <button class="pastilla">⚙ Descuentos</button>
+            </div>
+
+            <div class="opcion">
+                <button class="pastilla">◇ Promociones</button>
+            </div>
+
+            <hr>
+
+            <h3>Ubicación</h3>
+
+            <label><input type="checkbox"> Arequipa</label>
+            <label><input type="checkbox"> Cajamarca</label>
+            <label><input type="checkbox"> Callao</label>
+            <label><input type="checkbox"> Cusco</label>
+            <label><input type="checkbox"> La Libertad</label>
+            <label><input type="checkbox"> Lambayeque</label>
+            <label><input type="checkbox"> Lima</label>
+            <label><input type="checkbox"> Piura</label>
+        </aside>
+
+        <!-- COMERCIOS -->
+        <div class="lista-comercios">
+            <p class="total" id="totalResultados">(206) Resultados</p>
+
+            <div class="grid-comercios" id="gridComercios">
+
+                <article class="comercio" data-nombre="ISSEI Cocina Nikkei">
+                    <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=700" alt="Sushi">
+                    <div class="info-comercio">
+                        <p class="nombre">ISSEI Cocina Nikkei</p>
+                        <p class="descuento">50% de dscto.</p>
+                    </div>
+                </article>
+
+                <article class="comercio" data-nombre="352 Gastrobar by INNSiDE">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Plato de comida">
+                    <div class="info-comercio">
+                        <p class="nombre">352 Gastrobar by INNSiDE</p>
+                        <p class="descuento">20% de dscto.</p>
+                    </div>
+                </article>
+
+                <article class="comercio" data-nombre="Ache">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Restaurante">
+                    <div class="info-comercio">
+                        <p class="nombre">Ache</p>
+                        <p class="descuento">25% de dscto.</p>
+                    </div>
+                </article>
+
+                <article class="comercio" data-nombre="Joyería">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700" alt="Anillo">
+                    <div class="info-comercio">
+                        <p class="nombre">Joyería</p>
+                        <p class="descuento">15% de dscto.</p>
+                    </div>
+                </article>
+
+                <article class="comercio" data-nombre="Aerostar">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=700" alt="Reloj">
+                    <div class="info-comercio">
+                        <p class="nombre">Aerostar</p>
+                        <p class="descuento">30% de dscto.</p>
+                    </div>
+                </article>
+
+                <article class="comercio" data-nombre="Pizza">
+                    <img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Pizza">
+                    <div class="info-comercio">
+                        <p class="nombre">Restaurante</p>
+                        <p class="descuento">25% de dscto.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<div class="ajustes">⚙</div>
+
+<script>
+function buscar() {
+    const texto = document.getElementById("buscarComercio")
+        .value.toLowerCase().trim();
+
+    const comercios = document.querySelectorAll(".comercio");
+    let cantidad = 0;
+
+    comercios.forEach(comercio => {
+        const nombre = comercio.dataset.nombre.toLowerCase();
+        const coincide = nombre.includes(texto);
+
+        comercio.style.display = coincide ? "block" : "none";
+
+        if (coincide) cantidad++;
+    });
+
+    document.getElementById("totalResultados").textContent =
+        "(" + cantidad + ") Resultados";
+}
+
+document.getElementById("buscarComercio").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") buscar();
+});
+
+function filtrarCategoria(elemento, categoria) {
+    document.querySelectorAll(".categoria").forEach(item => {
+        item.classList.remove("activa");
+    });
+
+    elemento.classList.add("activa");
+}
+</script>
+
+</body>
+</html>

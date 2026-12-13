@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Mundo Tarjetas | BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #182b48;
+}
+
+/* ENCABEZADO BCP */
+.aviso {
+    height: 45px;
+    background: linear-gradient(to right, #0033b3, #5011a0, #ed087d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    position: relative;
+}
+
+.aviso .cerrar {
+    position: absolute;
+    right: 20px;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.submenu {
+    height: 34px;
+    background: #f1f7ff;
+}
+
+.contenedor {
+    width: 1210px;
+    max-width: calc(100% - 35px);
+    margin: auto;
+}
+
+.submenu .contenedor {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.izquierda,
+.derecha {
+    display: flex;
+    gap: 45px;
+    height: 100%;
+    align-items: center;
+}
+
+.submenu a {
+    text-decoration: none;
+    color: #172536;
+    font-size: 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.submenu a.activo {
+    border-bottom: 2px solid #f28b00;
+}
+
+.menu-principal {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+.menu-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 1210px;
+    max-width: calc(100% - 35px);
+    margin: auto;
+}
+
+.logo {
+    font-size: 29px;
+    color: #063d91;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #f28b00;
+}
+
+.opciones-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.opciones-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.btn-menu {
+    border: 1px solid #c5c5c5;
+    border-radius: 25px;
+    padding: 11px 19px;
+}
+
+.btn-naranja {
+    background: #f58200;
+    color: white !important;
+    border-radius: 25px;
+    padding: 12px 19px;
+}
+
+/* CONTENIDO */
+.contenido {
+    max-width: 1210px;
+    margin: auto;
+    padding: 64px 20px 50px;
+}
+
+.titulo {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 500;
+    color: #073b87;
+    margin-bottom: 27px;
+}
+
+/* PESTAÑAS */
+.pestanas {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.pestana {
+    border: none;
+    background: #f0f0f0;
+    color: #59616b;
+    padding: 9px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pestana.activa {
+    background: #d9eaff;
+    color: #0750ad;
+}
+
+/* FILTROS */
+.filtros-tipo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 23px;
+    margin-bottom: 48px;
+    color: #666;
+    font-size: 14px;
+}
+
+.filtros-tipo label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: #333;
+}
+
+.filtros-tipo input {
+    width: 20px;
+    height: 20px;
+    accent-color: #f58200;
+    cursor: pointer;
+}
+
+/* CUADRÍCULA DE TARJETAS */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(5, 133px);
+    justify-content: center;
+    gap: 20px;
+}
+
+.tarjeta-item {
+    width: 133px;
+    height: 158px;
+    border: 1px solid #dedede;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    cursor: pointer;
+    background: white;
+    transition: .2s;
+    text-align: center;
+}
+
+.tarjeta-item:hover {
+    border-color: #1680df;
+    box-shadow: 0 4px 15px rgba(0,0,0,.10);
+    transform: translateY(-3px);
+}
+
+.imagen-tarjeta {
+    width: 72px;
+    height: 46px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 9px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,.15);
+}
+
+.imagen-tarjeta::before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 25px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+.imagen-tarjeta::after {
+    content: "BCP";
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 8px;
+    color: white;
+}
+
+.imagen-tarjeta span {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    font-size: 8px;
+}
+
+.azul {
+    background: linear-gradient(130deg, #00468e, #1687c9, #003b78);
+}
+
+.dorado {
+    background: linear-gradient(130deg, #74602d, #c5a34d, #51411d);
+}
+
+.plata {
+    background: linear-gradient(130deg, #999, #d0d0d0, #777);
+}
+
+.negro {
+    background: linear-gradient(130deg, #050505, #252525, #000);
+}
+
+.qore-azul {
+    background: linear-gradient(130deg, #0071ba, #003d87);
+}
+
+.qore-oro {
+    background: linear-gradient(130deg, #d2a72b, #f2cf6c, #9d751e);
+}
+
+.qore-plata {
+    background: linear-gradient(130deg, #aaa, #666, #bbb);
+}
+
+.qore-negro {
+    background: linear-gradient(130deg, #050505, #333, #000);
+}
+
+.qore-infinite {
+    background: linear-gradient(120deg, #060606, #001e53, #05a2db, #000);
+}
+
+.nombre-tarjeta {
+    font-size: 12px;
+    color: #182536;
+    line-height: 15px;
+    max-width: 115px;
+}
+
+/* BOTÓN DE CONFIGURACIÓN */
+.ajustes {
+    position: fixed;
+    bottom: 43px;
+    left: 15px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #aab0b7;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    box-shadow: 0 2px 7px #bbb;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .opciones-menu {
+        gap: 10px;
+    }
+
+    .opciones-menu a {
+        font-size: 12px;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(4, 133px);
+    }
+}
+
+@media(max-width: 620px) {
+    .aviso {
+        font-size: 11px;
+    }
+
+    .izquierda {
+        gap: 15px;
+    }
+
+    .opciones-menu a:nth-child(2),
+    .opciones-menu a:nth-child(3) {
+        display: none;
+    }
+
+    .contenido {
+        padding-top: 40px;
+    }
+
+    .titulo {
+        font-size: 20px;
+    }
+
+    .tarjetas {
+        grid-template-columns: repeat(2, 133px);
+        gap: 13px;
+    }
+
+    .filtros-tipo {
+        margin-bottom: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AVISO SUPERIOR -->
+<div class="aviso">
+    🎅 ¡Ho, ho, hoy es el día! Pide tu Tarjeta de Crédito BCP 👉 →
+    <span class="cerrar">×</span>
+</div>
+
+<!-- SUBMENU -->
+<div class="submenu">
+    <div class="contenedor">
+        <div class="izquierda">
+            <a href="INDEX.HTML" class="activo">Personas</a>
+            <a href="pymes.html">PyMES</a>
+            <a href="empresas.html">Empresas</a>
+        </div>
+
+        <div class="derecha">
+            <a href="#" class="activo">Español</a>
+            <span>/</span>
+            <a href="quechua.html">Quechua</a>
+        </div>
+    </div>
+</div>
+
+<!-- MENU PRINCIPAL -->
+<div class="menu-principal">
+    <div class="menu-contenido">
+
+        <a href="INDEX.HTML" class="logo">
+            <span>›</span>BCP
+        </a>
+
+        <div class="opciones-menu">
+            <a href="#">Productos⌄</a>
+            <a href="#">Soluciones Digitales⌄</a>
+            <a href="#">Beneficios⌄</a>
+            <a href="#">Ayuda y Educación⌄</a>
+            <a href="buscador.html" class="btn-menu">⌕ Buscar</a>
+            <a href="banca-por-internet.html" class="btn-menu">🔒 Banca por Internet</a>
+            <a href="cuentas.html" class="btn-naranja">▣ Adquiere tu tarjeta</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- CONTENIDO DE TARJETAS -->
+<main class="contenido">
+
+    <h1 class="titulo">
+        Selecciona una tarjeta y conoce sus beneficios, promociones y descuentos
+    </h1>
+
+    <!-- PESTAÑAS -->
+    <div class="pestanas">
+        <button class="pestana activa" onclick="cambiarTipo('credito', this)">
+            Tarjetas de Crédito
+        </button>
+
+        <button class="pestana" onclick="cambiarTipo('debito', this)">
+            Tarjetas de Débito
+        </button>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filtros-tipo">
+        <span>Tipo:</span>
+
+        <label>
+            <input type="checkbox" id="amex" checked onchange="filtrarTarjetas()">
+            AMEX
+        </label>
+
+        <label>
+            <input type="checkbox" id="visa" checked onchange="filtrarTarjetas()">
+            VISA
+        </label>
+    </div>
+
+    <!-- TARJETAS -->
+    <div class="tarjetas" id="listaTarjetas">
+
+        <div class="tarjeta-item" data-tipo="amex" data-clase="credito">
+            <div class="imagen-tarjeta azul"><span>AMEX</span></div>
+            <p class="nombre-tarjeta">AMEX Clásica LATAM Pass</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="amex" data-clase="credito">
+            <div class="imagen-tarjeta dorado"><span>AMEX</span></div>
+            <p class="nombre-tarjeta">AMEX Oro LATAM Pass</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="amex" data-clase="credito">
+            <div class="imagen-tarjeta plata"><span>AMEX</span></div>
+            <p class="nombre-tarjeta">AMEX Platinum LATAM Pass</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="amex" data-clase="credito">
+            <div class="imagen-tarjeta negro"><span>AMEX</span></div>
+            <p class="nombre-tarjeta">AMEX Black LATAM Pass</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta qore-azul"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Clásica Qore</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta qore-oro"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Oro Qore</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta qore-plata"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Platinum Qore</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta qore-negro"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Signature Qore</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta qore-infinite"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Infinite Qore</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="credito">
+            <div class="imagen-tarjeta azul"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Clásica LATAM Pass</p>
+        </div>
+
+        <!-- TARJETAS DE DÉBITO -->
+        <div class="tarjeta-item" data-tipo="visa" data-clase="debito" style="display:none">
+            <div class="imagen-tarjeta azul"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Débito BCP</p>
+        </div>
+
+        <div class="tarjeta-item" data-tipo="visa" data-clase="debito" style="display:none">
+            <div class="imagen-tarjeta qore-oro"><span>VISA</span></div>
+            <p class="nombre-tarjeta">Visa Débito Oro</p>
+        </div>
+
+    </div>
+
+</main>
+
+<div class="ajustes">⚙</div>
+
+<script>
+let tipoActual = "credito";
+
+function cambiarTipo(tipo, boton) {
+    tipoActual = tipo;
+
+    document.querySelectorAll(".pestana").forEach(p => {
+        p.classList.remove("activa");
+    });
+
+    boton.classList.add("activa");
+
+    filtrarTarjetas();
+}
+
+function filtrarTarjetas() {
+    const amex = document.getElementById("amex").checked;
+    const visa = document.getElementById("visa").checked;
+
+    document.querySelectorAll(".tarjeta-item").forEach(tarjeta => {
+        const clase = tarjeta.dataset.clase;
+        const tipo = tarjeta.dataset.tipo;
+
+        const coincideTipo = clase === tipoActual;
+        const coincideMarca =
+            (tipo === "amex" && amex) ||
+            (tipo === "visa" && visa);
+
+        tarjeta.style.display =
+            coincideTipo && coincideMarca ? "flex" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

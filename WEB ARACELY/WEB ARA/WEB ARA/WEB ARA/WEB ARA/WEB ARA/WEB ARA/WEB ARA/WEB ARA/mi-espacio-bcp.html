@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <link rel="icon" href="imagenes/bcp.jpeg">
+<title>Mi Espacio BCP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #092f87;
+    background: #fff;
+}
+
+/* FILA 1: AVISO SUPERIOR */
+.aviso {
+    height: 44px;
+    background: linear-gradient(105deg, #0738b9, #5420a3, #f00072);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.aviso a {
+    color: white;
+    text-decoration: none;
+}
+
+.cerrar-aviso {
+    position: absolute;
+    right: 20px;
+    font-size: 25px;
+    font-weight: 300;
+}
+
+/* FILA 2 */
+.submenu {
+    height: 33px;
+    background: #f0f7ff;
+}
+
+.contenedor {
+    width: 1210px;
+    max-width: 95%;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.izquierda, .derecha {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.submenu a {
+    color: #263342;
+    font-size: 14px;
+    text-decoration: none;
+    height: 33px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.submenu a.activo::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #f58200;
+}
+
+/* FILA 3: NAVEGACIÓN */
+.menu-principal {
+    height: 68px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+    position: relative;
+    z-index: 10;
+}
+
+.menu-contenido {
+    width: 1210px;
+    max-width: 95%;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #07358e;
+    font-size: 30px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #f58200;
+}
+
+.menu-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.menu-links a {
+    text-decoration: none;
+    color: #263342;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.desplegable {
+    position: relative;
+    padding: 25px 0;
+}
+
+.desplegable > a::after {
+    content: "⌄";
+    font-size: 18px;
+    margin-left: 7px;
+}
+
+.submenu-desplegable {
+    display: none;
+    position: absolute;
+    top: 58px;
+    left: -15px;
+    width: 220px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+    padding: 12px;
+}
+
+.submenu-desplegable a {
+    display: block;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+.submenu-desplegable a:hover {
+    background: #eef5ff;
+    color: #0645a5;
+}
+
+.desplegable:hover .submenu-desplegable {
+    display: block;
+}
+
+.botones-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-buscar, .btn-abrir, .btn-banca {
+    border-radius: 30px;
+    padding: 11px 17px;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.btn-buscar {
+    border: 2px solid #344acb;
+    color: #253b9a;
+}
+
+.btn-abrir {
+    border: 1px solid #ccc;
+    color: #555;
+}
+
+.btn-banca {
+    background: #f58200;
+    color: white;
+    font-weight: bold;
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    display: flex;
+    min-height: calc(100vh - 145px);
+}
+
+/* PANEL AZUL IZQUIERDO */
+.panel-izquierdo {
+    width: 27.4%;
+    min-width: 300px;
+    background:
+        repeating-linear-gradient(75deg, transparent 0px, transparent 45px,
+        rgba(0,180,255,.12) 46px, transparent 48px),
+        repeating-linear-gradient(105deg, transparent 0px, transparent 75px,
+        rgba(0,180,255,.10) 76px, transparent 78px),
+        linear-gradient(145deg, #0750c9, #002b91 65%, #001c70);
+    color: white;
+    padding: 68px 35px;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-izquierdo::before {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border: 1px solid rgba(0,190,255,.15);
+    border-radius: 50%;
+    top: 100px;
+    left: -220px;
+    box-shadow: 0 0 30px rgba(0,180,255,.12);
+}
+
+.bienvenida {
+    width: 250px;
+    max-width: 100%;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.bienvenida p {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.bienvenida h1 {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.elementos-azules {
+    position: absolute;
+    right: 35px;
+    bottom: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    font-size: 34px;
+    opacity: .9;
+}
+
+.escudo {
+    font-size: 68px;
+    filter: drop-shadow(0 0 12px #00baff);
+}
+
+/* PANEL DERECHO */
+.panel-derecho {
+    flex: 1;
+    padding: 64px 45px 60px;
+    min-width: 0;
+    background: white;
+}
+
+.tarjeta-soat {
+    width: 100%;
+    min-height: 300px;
+    border-radius: 13px;
+    background: #fff0f8;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 32px;
+}
+
+.tarjeta-soat::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 460px;
+    background: linear-gradient(140deg, #ff6500, #e94a00);
+    border-radius: 45% 0 50% 0;
+    transform: rotate(-15deg);
+    right: 17%;
+    top: -180px;
+}
+
+.tarjeta-soat::after {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 180px;
+    background: linear-gradient(110deg, #062f91, #49206e, #f45a24);
+    border-radius: 100% 0 0 0;
+    right: 10%;
+    bottom: -115px;
+    transform: rotate(-8deg);
+}
+
+.texto-soat {
+    width: 48%;
+    position: relative;
+    z-index: 2;
+}
+
+.etiqueta {
+    display: inline-block;
+    background: #0750d8;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.texto-soat h2 {
+    font-size: 30px;
+    margin-bottom: 13px;
+    color: #07358e;
+}
+
+.texto-soat p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #173c80;
+    margin-bottom: 15px;
+}
+
+.comprar {
+    display: inline-block;
+    background: #f58200;
+    color: white;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.comprar:hover {
+    background: #e66f00;
+}
+
+/* ILUSTRACIÓN DEL SOAT */
+.ilustracion {
+    position: absolute;
+    z-index: 3;
+    right: 7%;
+    bottom: 0;
+    width: 48%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auto {
+    position: absolute;
+    right: 24%;
+    top: 36%;
+    font-size: 100px;
+    filter: drop-shadow(0 10px 5px rgba(0,0,0,.15));
+}
+
+.persona {
+    position: absolute;
+    right: 5%;
+    bottom: -8px;
+    font-size: 130px;
+    filter: drop-shadow(0 5px 4px rgba(0,0,0,.12));
+}
+
+.icono-soat {
+    position: absolute;
+    top: 12%;
+    left: 23%;
+    background: #00b8d4;
+    color: white;
+    padding: 15px 12px;
+    border-radius: 15px;
+    transform: rotate(-10deg);
+    font-weight: bold;
+    box-shadow: 0 5px 10px rgba(0,0,0,.15);
+}
+
+/* OFERTAS PREAPROBADAS */
+.titulo-ofertas {
+    font-size: 23px;
+    color: #07358e;
+    margin-top: 72px;
+    margin-bottom: 34px;
+}
+
+.ofertas {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.oferta {
+    width: 220px;
+    min-height: 155px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #f5f8fb;
+    box-shadow: 0 3px 12px rgba(0,0,0,.10);
+    text-align: center;
+    color: #123d83;
+}
+
+.oferta-imagen {
+    height: 105px;
+    background: linear-gradient(120deg, #dceeea, #f6f4ed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.oferta h3 {
+    font-size: 14px;
+    padding: 12px 5px;
+}
+
+/* ICONOS FLOTANTES */
+.configuracion {
+    position: fixed;
+    bottom: 48px;
+    left: 15px;
+    width: 53px;
+    height: 53px;
+    background: #aab0b8;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 2px 8px #aaa;
+    z-index: 20;
+}
+
+.chat {
+    position: fixed;
+    bottom: 48px;
+    right: 15px;
+    width: 53px;
+    height: 53px;
+    background: #f58200;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    box-shadow: 0 2px 8px #ccc;
+    z-index: 20;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+@media (max-width: 1050px) {
+    .menu-links {
+        gap: 12px;
+    }
+
+    .menu-links a {
+        font-size: 13px;
+    }
+
+    .panel-izquierdo {
+        width: 28%;
+        min-width: 230px;
+    }
+
+    .panel-derecho {
+        padding: 35px 25px;
+    }
+
+    .texto-soat h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 750px) {
+    .menu-principal {
+        height: auto;
+        padding: 15px 0;
+    }
+
+    .menu-contenido {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .menu-links {
+        flex-wrap: wrap;
+    }
+
+    .botones-menu {
+        flex-wrap: wrap;
+    }
+
+    .contenido {
+        flex-direction: column;
+    }
+
+    .panel-izquierdo {
+        width: 100%;
+        min-height: 230px;
+        padding: 40px 25px;
+    }
+
+    .panel-derecho {
+        padding: 25px 15px;
+    }
+
+    .tarjeta-soat {
+        min-height: 420px;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .texto-soat {
+        width: 100%;
+    }
+
+    .ilustracion {
+        width: 100%;
+        height: 48%;
+        right: 0;
+    }
+
+    .persona {
+        font-size: 95px;
+    }
+
+    .auto {
+        font-size: 75px;
+    }
+
+    .titulo-ofertas {
+        margin-top: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FILA 1 -->
+<div class="aviso">
+    <a href="#">🎅 ¡Ho, ho, hoy es el día! Pide tu Tarjeta de Crédito BCP 👉 →</a>
+    <span class="cerrar-aviso">×</span>
+</div>
+
+<!-- FILA 2 -->
+<div class="submenu">
+    <div class="contenedor">
+        <div class="izquierda">
+            <a href="index.html" class="activo">Personas</a>
+            <a href="pymes.html">PyMES</a>
+            <a href="empresas.html">Empresas</a>
+        </div>
+
+        <div class="derecha">
+            <a href="#" class="activo">Español</a>
+            <span>/</span>
+            <a href="quechua.html">Quechua</a>
+        </div>
+    </div>
+</div>
+
+<!-- FILA 3 -->
+<header class="menu-principal">
+    <div class="menu-contenido">
+
+        <a href="index.html" class="logo"><span>❯</span>BCP<span>❯</span></a>
+
+        <nav class="menu-links">
+
+            <div class="desplegable">
+                <a href="#">Productos</a>
+                <div class="submenu-desplegable">
+                    <a href="#">Cuentas</a>
+                    <a href="#">Tarjetas</a>
+                    <a href="#">Préstamos</a>
+                    <a href="#">Ahorros</a>
+                </div>
+            </div>
+
+            <div class="desplegable">
+                <a href="#">Soluciones Digitales</a>
+                <div class="submenu-desplegable">
+                    <a href="#">Banca por Internet</a>
+                    <a href="#">Banca Móvil</a>
+                    <a href="#">Yape</a>
+                    <a href="#">Mi Espacio BCP</a>
+                </div>
+            </div>
+
+            <div class="desplegable">
+                <a href="#">Beneficios</a>
+                <div class="submenu-desplegable">
+                    <a href="#">Beneficios de tarjetas</a>
+                    <a href="#">Descuentos</a>
+                    <a href="#">Cuotas sin intereses</a>
+                </div>
+            </div>
+
+            <div class="desplegable">
+                <a href="#">Ayuda y Educación</a>
+                <div class="submenu-desplegable">
+                    <a href="#">Preguntas frecuentes</a>
+                    <a href="#">Contáctanos</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <div class="botones-menu">
+            <a href="buscador.html" class="btn-buscar">⌕ Buscar</a>
+            <a href="abrir-cuenta.html" class="btn-abrir">♙ Abrir cuenta</a>
+            <a href="banca-por-internet.html" class="btn-banca">♙ Banca por Internet</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- CONTENIDO MI ESPACIO BCP -->
+<main class="contenido">
+
+    <!-- PANEL AZUL IZQUIERDO -->
+    <aside class="panel-izquierdo">
+
+        <div class="bienvenida">
+            <p>¡Hola! Estás en:</p>
+            <h1>Mi Espacio<br>BCP</h1>
+        </div>
+
+        <div class="elementos-azules">
+            <span>💳</span>
+            <span>💳</span>
+            <span>💳</span>
+            <span class="escudo">🛡️</span>
+        </div>
+
+    </aside>
+
+    <!-- PANEL DERECHO -->
+    <section class="panel-derecho">
+
+        <!-- OFERTA SOAT -->
+        <div class="tarjeta-soat">
+
+            <div class="texto-soat">
+                <span class="etiqueta">100% ONLINE</span>
+
+                <h2>Solicita tu SOAT</h2>
+
+                <p>
+                    Protégete ante cualquier accidente.
+                    Obtenlo rápido y sencillo.
+                </p>
+
+                <a href="soat.html" class="comprar">Comprar SOAT</a>
+            </div>
+
+            <div class="ilustracion">
+                <div class="icono-soat">SOAT</div>
+                <div class="auto">🚙</div>
+                <div class="persona">👨🏻</div>
+            </div>
+
+        </div>
+
+        <!-- OFERTAS PREAPROBADAS -->
+        <h2 class="titulo-ofertas">Más ofertas preaprobadas:</h2>
+
+        <div class="ofertas">
+
+            <a href="#" class="oferta" style="text-decoration:none;">
+                <div class="oferta-imagen">📱</div>
+                <h3>Conoce Warda</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ICONOS FLOTANTES -->
+<div class="configuracion">⚙</div>
+<div class="chat">▣</div>
+
+</body>
+</html>
